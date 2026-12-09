@@ -5,3 +5,4 @@ worker/index.js
 examples/*.json
 assets/
 package-lock.json
+coverage/

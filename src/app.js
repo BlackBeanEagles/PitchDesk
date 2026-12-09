@@ -1,7 +1,10 @@
+import { researchReviewView } from "./research-review.js";
+import { chartView } from "./chart-view.js";
+import { PAGE_TITLES, formatRoute, parseRoute } from "./navigation.js";
+import { validateWorkspaceBackup } from "./workspace-backup.js";
 import {
   validateDataset,
   normaliseEvents,
-  baselineResearch,
   refreshResearch,
   portfolioFor,
   DEFAULT_LIMITS,
@@ -37,12 +40,7 @@ import {
 import { sessionRecord } from "./session-store.js";
 import { rememberFocus, restoreFocus, focusMain } from "./accessibility.js";
 import { readResearchStream } from "./client-api.js";
-import {
-  MARKET_CATALOG,
-  marketStatusView,
-  marketDate,
-  sourceMarkup,
-} from "./market-info.js";
+import { marketStatusView, marketDate, sourceMarkup } from "./market-info.js";
 const $ = (s) => document.querySelector(s);
 const esc = (x) =>
   String(x ?? "").replace(
@@ -57,21 +55,8 @@ const pct = (n, d = 1) =>
 const signed = (n) => `${n >= 0 ? "+" : ""}${pct(n)}`;
 const num = (n) => (Number.isFinite(n) ? n.toFixed(2) : "—");
 const key = "signaldesk-workspace-v1";
-const titles = {
-  overview: "Overview",
-  research: "Research desk",
-  court: "Agent desk",
-  league: "Forecast League",
-  portfolio: "Flight Simulator",
-  learn: "Learning Lab",
-  data: "Data room",
-  sessions: "Saved sessions",
-  comparisons: "Comparisons",
-  report: "Client report",
-  tour: "Guided tour",
-  workspace: "Settings",
-  about: "About",
-};
+const titles = PAGE_TITLES;
+
 let dataset = validateDataset(sampleDataset()),
   events = [],
   ledger = [],
@@ -89,7 +74,6 @@ let marketLoading = false,
   marketFault = "",
   hasStoredWorkspace = false;
 let busy = false,
-  progress = "",
   error = "",
   lastChange = null,
   quiz = null,
@@ -123,7 +107,9 @@ try {
   watchlist = Array.isArray(ui.watchlist)
     ? ui.watchlist.filter((id) => typeof id === "string")
     : [];
-} catch {}
+} catch {
+  /* Optional browser preferences may be unavailable. */
+}
 function saveUI() {
   try {
     localStorage.setItem("signaldesk-ui-v2", JSON.stringify({ watchlist }));
@@ -131,40 +117,18 @@ function saveUI() {
     toast("Watchlist could not be saved in this browser.");
   }
 }
-const routeNames = {
-  overview: "",
-  research: "research",
-  court: "agents",
-  league: "forecasts",
-  portfolio: "portfolio",
-  learn: "learn",
-  workspace: "workspace",
-  about: "about",
-  data: "data",
-  sessions: "sessions",
-  comparisons: "comparisons",
-  report: "report",
-  tour: "tour",
-};
 function writeRoute() {
-  let route = routeNames[tab] || "";
-  if (tab === "court") route += "/" + activeAgent;
-  if (["research", "court", "league", "portfolio", "learn"].includes(tab))
-    route += "?" + new URLSearchParams({ company: selected });
-  const hash = route ? "#" + route : "";
+  const hash = formatRoute({ tab, activeAgent, selected });
   if (location.hash !== hash)
     history.pushState(null, "", location.pathname + location.search + hash);
 }
 function readRoute() {
-  const [path, query = ""] = location.hash.slice(1).split("?"),
-    [name, agent] = path.split("/");
-  const found = Object.entries(routeNames).find(([, value]) => value === name);
-  tab = found ? found[0] : "overview";
-  if (tab === "court" && AGENT_PROFILES.some((a) => a.key === agent))
-    activeAgent = agent;
-  const company = new URLSearchParams(query).get("company");
-  if (company && dataset.companies.some((c) => c.id === company))
-    selected = company;
+  ({ tab, activeAgent, selected } = parseRoute(location.hash, {
+    dataset,
+    selected,
+    activeAgent,
+    agents: AGENT_PROFILES.map((a) => a.key),
+  }));
 }
 function onRouteChange() {
   captureShock();
@@ -267,46 +231,7 @@ function sourceLinks(ids) {
 function stat(label, value, note, cls = "") {
   return `<div class="stat"><div class="stat-label">${esc(label)}</div><div class="stat-value ${cls}">${value}</div><div class="stat-note">${esc(note)}</div></div>`;
 }
-function chart(company) {
-  const benchmark = new Map(dataset.benchmark.map((p) => [p.t, p.close]));
-  const alignedValues = company.prices.filter((p) => benchmark.has(p.t));
-  const values =
-    chartRange === "all"
-      ? alignedValues
-      : alignedValues.slice(-Number(chartRange));
-  if (values.length < 2)
-    return '<p class="muted small">Not enough aligned benchmark bars to draw a comparison.</p>';
-  const first = values[0],
-    points = values.map((p) => ({
-      t: p.t,
-      a: (100 * p.close) / first.close,
-      b: (100 * benchmark.get(p.t)) / benchmark.get(first.t),
-    }));
-  const rawMin = Math.min(...points.flatMap((p) => [p.a, p.b])),
-    rawMax = Math.max(...points.flatMap((p) => [p.a, p.b]));
-  const pad = Math.max(1, (rawMax - rawMin) * 0.2),
-    min = rawMin - pad,
-    max = rawMax + pad;
-  const X = (t) => 47 + ((t - first.t) / (values.at(-1).t - first.t)) * 491,
-    Y = (v) => 165 - ((v - min) / (max - min)) * 139;
-  const path = (k) =>
-    points
-      .map(
-        (p, i) => `${i ? "L" : "M"}${X(p.t).toFixed(1)},${Y(p[k]).toFixed(1)}`,
-      )
-      .join(" ");
-  return `<div class="chart-wrap"><div class="legend"><span><i></i>${esc(company.id)}</span><span><i class="grey"></i>Benchmark</span><span>Rebased to 100</span></div><svg class="chart" viewBox="0 0 555 205" role="img" aria-label="${esc(company.id)} and benchmark historical prices rebased to 100, supplied bars through cutoff ${dataset.cutoff}">${[
-    0, 0.5, 1,
-  ]
-    .map((f) => {
-      const v = min + (max - min) * f,
-        y = Y(v);
-      return `<line class="gridline" x1="47" x2="538" y1="${y}" y2="${y}"/><text x="38" y="${y + 4}" text-anchor="end">${v.toFixed(0)}</text>`;
-    })
-    .join(
-      "",
-    )}<text x="47" y="15">Index level</text><path class="benchmark-line" d="${path("b")}"/><path class="price-line" d="${path("a")}"/>${[first.t, Math.round((first.t + values.at(-1).t) / 2), values.at(-1).t].map((t) => `<text x="${X(t)}" y="186" text-anchor="middle">${dataset.market ? esc(dataset.benchmark.find((b) => b.t === t)?.date?.slice(0, 10) || "") : t}</text>`).join("")}<text x="292" y="204" text-anchor="middle">${dataset.market ? "Market date" : "Supplied trading bar"}</text></svg><p class="chart-caption" id="chart-summary">Source: supplied price series · bars ${first.t}–${values.at(-1).t}. ${dataset.market ? "Yahoo Finance daily history. " + esc(marketDate(dataset.market.lastBarAt)) : dataset.synthetic ? "Synthetic data." : "Imported research snapshot."}</p><details class="chart-data"><summary>View chart data as a table</summary><div class="table-scroll"><table class="data-table"><caption>${esc(company.name || company.id)} and benchmark · supplied history</caption><thead><tr><th scope="col">${dataset.market ? "Market date" : "Bar"}</th><th scope="col">Company close</th><th scope="col">Benchmark close</th></tr></thead><tbody>${values.map((v) => `<tr><td>${esc(v.date?.slice(0, 10) || v.t)}</td><td>${v.close.toFixed(2)}</td><td>${benchmark.get(v.t).toFixed(2)}</td></tr>`).join("")}</tbody></table></div></details></div>`;
-}
+const chart = (company) => chartView(company, { dataset, chartRange });
 function render() {
   focusedControl = rememberFocus(document) || focusedControl;
   document.title = `${titles[tab]} · SignalDesk`;
@@ -377,7 +302,7 @@ function render() {
                       marketFault,
                     })
                   : tab === "research"
-                    ? `<div class="stat-grid">${stat("Research universe", dataset.companies.length, "Companies in this snapshot")}${stat("P(outperform benchmark)", pct(r.probability, 0), `${r.horizonBars} supplied bars · uncalibrated`, "positive")}${stat("Admitted feed items", `${admitted}<span class="stat-denominator"> / ${r.feed.length}</span>`, `${excluded} held or quarantined`)}${stat("Research engine", r.mode === "ollama" ? "Local AI" : "Rules", r.mode === "ollama" ? r.model : "Deterministic sandbox baseline")}</div>${researchView()}`
+                    ? `<div class="stat-grid">${stat("Research universe", dataset.companies.length, "Companies in this snapshot")}${stat("P(outperform benchmark)", pct(r.probability, 0), `${r.horizonBars} supplied bars · uncalibrated`, "positive")}${stat("Admitted feed items", `${admitted}<span class="stat-denominator"> / ${r.feed.length}</span>`, `${excluded} held or quarantined`)}${stat("Research engine", r.mode === "ollama" ? "Local AI" : "Rules", r.mode === "ollama" ? r.model : "Deterministic sandbox baseline")}</div>${researchView(p)}`
                     : tab === "court"
                       ? courtView()
                       : tab === "league"
@@ -405,7 +330,7 @@ function render() {
 function runbar() {
   return `<div class="runbar"><div class="row"><label for="company-select">Company</label><select id="company-select" aria-label="Select company">${dataset.companies.map((c) => `<option value="${esc(c.id)}" ${c.id === selected ? "selected" : ""}>${esc(c.id)} · ${esc(c.name || c.sector)}</option>`).join("")}</select><select id="mode-select" aria-label="Research mode" ${disabled()}><option value="rules" ${mode === "rules" ? "selected" : ""}>Rules sandbox</option><option value="ollama" ${mode === "ollama" ? "selected" : ""} ${!status.ollama ? "disabled" : ""}>Ollama · local AI</option></select></div><div class="row">${pill(current().mode === "ollama" ? "Ollama result" : "Rules result", current().mode === "ollama" ? "mint" : "")}<button class="button primary" data-action="run" ${disabled()}>${busy ? "Researching…" : tab === "court" ? "Run all agents" : "Run research"}</button><button class="button" data-action="commit" ${disabled()}>${tab === "court" ? "Commit judge forecast" : "Commit forecast"}</button></div></div>`;
 }
-function researchView() {
+function researchView(p) {
   const r = current(),
     c = dataset.companies.find((c) => c.id === selected);
   const notebook = r.evidence.filter(
@@ -422,7 +347,7 @@ function researchView() {
     )
     .join(
       "",
-    )}</div></div>${chart(c)}<div class="thesis"><div class="row" style="justify-content:space-between"><h3>Current research thesis</h3><button class="button small subtle" data-tab="court">${navIcon("court")}Inspect debate</button></div><p>${esc(r.judge.interpretation)}</p>${sourceLinks(r.judge.evidenceIds.slice(0, 4))}<div class="thesis-footnote">${navIcon("shield")}Exact source references · ${r.mode === "ollama" ? "local model interpretation" : "rules-based interpretation"} · uncalibrated</div></div></div></section></div><div class="two-col"><section class="panel"><div class="panel-header"><div><div class="eyebrow">Inspect the source</div><h2>Evidence notebook</h2></div><select id="evidence-filter" aria-label="Filter evidence by source type"><option value="all">All ${r.evidence.length} passages</option>${[...new Set(r.evidence.map((e) => e.kind))].map((k) => `<option value="${esc(k)}" ${evidenceFilter === k ? "selected" : ""}>${esc(k)}</option>`).join("")}</select></div>${notebook.map((e) => `<article class="evidence-item"><div class="row" style="justify-content:space-between"><h3>${esc(e.title)}</h3>${pill(e.kind)}</div><p>${esc(e.quote)}</p>${sourceLinks([e.id])}${sourceMarkup(e.source, e.locator)}</article>`).join("") || '<div class="empty">No matching passages for this company. Choose another source type.</div>'}</section><section class="panel"><div class="panel-header"><div><div class="eyebrow">Evidence firewall</div><h2>Feed integrity</h2></div>${pill("Source-first", "mint")}</div><div class="feed-summary"><span><b class="positive">${r.feed.filter((f) => f.assessment.status === "admitted").length}</b> admitted</span><span><b class="amber">${r.feed.filter((f) => f.assessment.status === "unverified").length}</b> held</span><span><b class="negative">${r.feed.filter((f) => f.assessment.status === "quarantined").length}</b> quarantined</span></div>${r.feed.map((f) => `<article class="feed-item"><div class="row"><h3>${esc(f.title)}</h3>${pill(f.assessment.status, f.assessment.status === "admitted" ? "mint" : f.assessment.status === "quarantined" ? "red" : "amber")}</div><p>${esc(f.assessment.reason)}</p><button class="button small subtle" style="margin-top:9px" data-feed="${esc(f.id)}">Inspect item</button></article>`).join("")}</section></div>`;
+    )}</div></div>${chart(c)}<div class="thesis"><div class="row" style="justify-content:space-between"><h3>Current research thesis</h3><button class="button small subtle" data-tab="court">${navIcon("court")}Inspect debate</button></div><p>${esc(r.judge.interpretation)}</p>${sourceLinks(r.judge.evidenceIds.slice(0, 4))}<div class="thesis-footnote">${navIcon("shield")}Exact source references · ${r.mode === "ollama" ? "local model interpretation" : "rules-based interpretation"} · uncalibrated</div></div></div></section></div><div class="two-col"><section class="panel"><div class="panel-header"><div><div class="eyebrow">Inspect the source</div><h2>Evidence notebook</h2></div><select id="evidence-filter" aria-label="Filter evidence by source type"><option value="all">All ${r.evidence.length} passages</option>${[...new Set(r.evidence.map((e) => e.kind))].map((k) => `<option value="${esc(k)}" ${evidenceFilter === k ? "selected" : ""}>${esc(k)}</option>`).join("")}</select></div>${notebook.map((e) => `<article class="evidence-item"><div class="row" style="justify-content:space-between"><h3>${esc(e.title)}</h3>${pill(e.kind)}</div><p>${esc(e.quote)}</p>${sourceLinks([e.id])}${sourceMarkup(e.source, e.locator)}</article>`).join("") || '<div class="empty">No matching passages for this company. Choose another source type.</div>'}</section><section class="panel"><div class="panel-header"><div><div class="eyebrow">Evidence firewall</div><h2>Feed integrity</h2></div>${pill("Source-first", "mint")}</div><div class="feed-summary"><span><b class="positive">${r.feed.filter((f) => f.assessment.status === "admitted").length}</b> admitted</span><span><b class="amber">${r.feed.filter((f) => f.assessment.status === "unverified").length}</b> held</span><span><b class="negative">${r.feed.filter((f) => f.assessment.status === "quarantined").length}</b> quarantined</span></div>${r.feed.map((f) => `<article class="feed-item"><div class="row"><h3>${esc(f.title)}</h3>${pill(f.assessment.status, f.assessment.status === "admitted" ? "mint" : f.assessment.status === "quarantined" ? "red" : "amber")}</div><p>${esc(f.assessment.reason)}</p><button class="button small subtle" style="margin-top:9px" data-feed="${esc(f.id)}">Inspect item</button></article>`).join("")}</section></div>${researchReviewView(dataset, r, p)}`;
 }
 function courtView() {
   return agentDeskView({ result: current(), activeAgent });
@@ -1072,34 +997,8 @@ document.addEventListener("change", async (e) => {
           "Restore requires an empty ledger. Export the existing workspace and use a separate browser profile to avoid overwriting commitments.",
         );
       const raw = await loadJSON(el.files[0]);
-      const imported = validateDataset(raw.dataset),
-        injected = normaliseEvents(raw.events, imported);
-      if (
-        !Array.isArray(raw.ledger) ||
-        raw.ledger.some(
-          (f) =>
-            !f.id ||
-            !Number.isFinite(f.probability) ||
-            f.probability < 0 ||
-            f.probability > 1 ||
-            !Number.isInteger(f.horizonBars) ||
-            !f.committedAt,
-        )
-      )
-        throw new Error("Invalid forecast ledger in backup.");
-      brierScore(raw.ledger, raw.outcomes ?? []);
-      portfolioFor(
-        imported,
-        [],
-        raw.limits ?? DEFAULT_LIMITS,
-        raw.shockBps ?? 100,
-      );
-      dataset = imported;
-      events = injected;
-      ledger = raw.ledger;
-      outcomes = raw.outcomes ?? [];
-      limits = raw.limits ?? { ...DEFAULT_LIMITS };
-      shockBps = raw.shockBps ?? 100;
+      const restored = validateWorkspaceBackup(raw);
+      ({ dataset, events, ledger, outcomes, limits, shockBps } = restored);
       selected = dataset.companies[0].id;
       refresh();
       persist();
@@ -1449,7 +1348,9 @@ async function enhancementClick(target) {
     tourActive = false;
     try {
       localStorage.setItem("signaldesk-tour-complete", "true");
-    } catch {}
+    } catch {
+      /* Optional browser preferences may be unavailable. */
+    }
     tab = "overview";
     writeRoute();
     render();

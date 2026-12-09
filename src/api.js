@@ -8,6 +8,10 @@ import {
   DISCLAIMER,
 } from "./engine.js";
 export async function analyse(body, generate, onProgress = () => {}) {
+  if (!body || typeof body !== "object" || Array.isArray(body))
+    throw new Error("Research request must be a JSON object.");
+  if (body.mode !== undefined && !["rules", "ollama"].includes(body.mode))
+    throw new Error("Choose rules or ollama research mode.");
   const dataset = validateDataset(body.dataset),
     events = normaliseEvents(body.events, dataset);
   const mode = body.mode === "ollama" ? "ollama" : "rules";

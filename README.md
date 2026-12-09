@@ -12,7 +12,7 @@ The app fetches real **RELIANCE.NS, INFY.NS and TCS.NS** daily history with **NI
 - **Company passages:** [Reliance financial results](https://www.ril.com/news-media/press-releases/financial-and-operational-performance-reliance-industries-limited-ril-2), [Infosys investor FAQ](https://www.infosys.com/investors/shareholder-services/faqs.html), [TCS investor FAQ](https://www.tcs.com/investor-relations/investor-faqs). The connector extracts actual, whitespace-normalised paragraphs/table rows with locators, URLs and retrieval times. FAQ pages are labelled company sources, not exchange filings. Publication dates appear only when supplied; an old result does not become current because it was retrieved today.
 - **News:** [Yahoo Finance RSS](https://feeds.finance.yahoo.com/rss/2.0/headline?s=INFY.NS&region=IN&lang=en-IN). Only actual feed headlines, links and supplied publication dates are retained. Headlines are held as unverified claims and do not influence forecasts.
 
-Source dialogs, agent citations and downloadable reports expose retained passages and provenance. Price evidence is explicitly described as values extracted from the linked JSON payload. Blocked company pages generate visible warnings. A checked-in copy of actual excerpts captured on 9 December 2026 is used when available, explicitly labelled archived with its original retrieval time; nothing is invented to replace a source. Company-page excerpts are capped at 150 words per page.
+Source dialogs, agent citations and downloadable reports expose retained passages and provenance. Price evidence is explicitly described as values extracted from the linked JSON payload. Blocked company pages generate visible warnings. A checked-in copy of actual excerpts captured on 10 December 2026 IST (9 December UTC) is used when available, explicitly labelled archived with its original retrieval time; nothing is invented to replace a source. Company-page excerpts are capped at 150 words per page.
 
 Respect provider terms and applicable permissions. Yahoo data access is intended for personal research; this project grants no redistribution or commercial data rights. See [Yahoo terms](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html) and [yfinance's data-use notice](https://ranaroussi.github.io/yfinance/). No paid feed, brokerage execution or API key is included.
 
@@ -46,14 +46,16 @@ Fundamentals, Market and Skeptic agents expose separate reasoning; the Judge com
 ## Quality and verification
 
 ```sh
-npm run build
-npm test
-npm run validate
-npm run format:check
+npm ci
+npm run check
 ```
 
-Tests cover cutoff leakage, malicious source text, citation validation, independent model contexts, portfolio constraints, session restoration, streaming, real-data parsing, provider failures and keyboard focus. Automated axe checks inspect all 13 page routes for names, landmarks and semantics. JSDOM cannot assess rendered contrast/layout; manual browser review is also required. Automated checks do not establish full WCAG conformance.
+`npm test` builds the frontend automatically, including on a fresh checkout. `npm run check` runs lint, formatting, the coverage-gated suite and deployment-artifact validation. `npm run test:coverage` writes `coverage/lcov.info`; CI publishes it as an artifact and enforces 90% lines, 80% branches and 90% functions across the declared critical modules. Verified locally: **86 passing tests, 99.00% line coverage, 88.11% branch coverage and 95.77% function coverage** in that scope. The scope includes validation, evidence policy, research, market ingestion, HTTP adapters, streaming, session storage, backups, navigation, chart rendering and research review. It is not a claim of whole-application/browser rendering coverage.
 
-The frontend provides labelled controls, keyboard agent tabs, visible focus, a working skip link, persistent progress announcements, reduced-motion support and table alternatives for charts. Source modules are bundled with esbuild into hashed JS/CSS assets. No runtime dependency ships to the browser. The script CSP permits same-origin scripts only; backend provider URLs are fixed, with timeouts and response limits. CI repeats formatting, build, tests, artifact validation and dependency auditing.
+Tests cover actual loopback HTTP requests and concurrent inference, split UTF-8 bodies, request bounds, IndexedDB persistence/failures, complete browser workflows, fresh market loading, malformed imports, preserved commitments, and cutoff leakage, malicious source text, citation validation, independent model contexts, portfolio constraints, session restoration, streaming, real-data parsing, provider failures and keyboard focus. Automated axe checks inspect all 13 page routes for names, landmarks and semantics. JSDOM cannot assess rendered contrast/layout; manual browser review is also required. Automated checks do not establish full WCAG conformance.
+
+The research review panel puts engine mode, source links/archives, freshness, historical sample limitations and paper risk checks together before commitment.
+
+The frontend provides labelled controls, keyboard agent tabs, visible focus, a working skip link, persistent progress announcements, reduced-motion support and table alternatives for charts. Source modules are bundled with esbuild into hashed JS/CSS assets. No runtime dependency ships to the browser. The script CSP permits same-origin scripts only; backend provider URLs are fixed, with timeouts and response limits. CI repeats lint, formatting, build, coverage-gated tests, artifact validation and dependency auditing. Backend HTTP policy and Ollama transport are separate modules; validation, evidence policy, navigation, chart presentation and workspace backup validation have independent boundaries.
 
 See [GUIDE.md](GUIDE.md) for architecture, schema, deployment and limitations. AI coding assistant: **OpenAI Codex**. Research inference: **Ollama** when enabled. Education and paper trading only; forecasts are uncertain and uncalibrated, with no promised returns.

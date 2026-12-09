@@ -125,7 +125,7 @@ export function extractOfficialPassages(html) {
       text = sourceText(match[2]);
     if (
       text.length < 35 ||
-      !/revenue|profit|income|growth|margin|cash flow|quarter|balance.sheet|debt|outlook/i.test(
+      !/\b(revenues?|profits?|income|growth|margins?|cash flow|quarter(?:ly)?|balance.sheet|debt|outlook)\b/i.test(
         text,
       )
     )

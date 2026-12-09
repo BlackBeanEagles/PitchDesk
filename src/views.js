@@ -76,14 +76,8 @@ export function overviewView({
   dataset,
   results,
   p,
-  events,
-  ledger,
-  watchlist,
-  status,
-  snapshot,
   activeFeature = "research",
   marketLoading = false,
-  marketFault = "",
 }) {
   const rows = dataset.companies.map((c) => ({ ...c, result: results[c.id] }));
   const ranked = [...rows].sort(
@@ -91,22 +85,6 @@ export function overviewView({
   );
   const feature = ranked[0],
     r = feature.result;
-  const feed = [
-    ...new Map(
-      rows.flatMap((c) => c.result.feed).map((f) => [f.id, f]),
-    ).values(),
-  ];
-  const admitted = feed.filter(
-    (f) => f.assessment.status === "admitted",
-  ).length;
-  const held = feed
-    .filter((f) => f.assessment.status !== "admitted")
-    .sort(
-      (a, b) =>
-        (b.assessment.status === "quarantined") -
-          (a.assessment.status === "quarantined") ||
-        Number(b.id.startsWith("event-")) - Number(a.id.startsWith("event-")),
-    );
   const tabs = [
     [
       "research",

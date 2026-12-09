@@ -11,12 +11,21 @@
     "test": "node --test tests/*.test.mjs",
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate-artifact.mjs",
-    "format": "prettier --write src api server.mjs worker/handler.js scripts tests README.md GUIDE.md data package.json vercel.json .github",
-    "format:check": "prettier --check src api server.mjs worker/handler.js scripts tests README.md GUIDE.md data package.json vercel.json .github"
+    "format": "prettier --write src api server.mjs worker/handler.js scripts tests README.md GUIDE.md data package.json vercel.json .github eslint.config.js",
+    "format:check": "prettier --check src api server.mjs worker/handler.js scripts tests README.md GUIDE.md data package.json vercel.json .github eslint.config.js",
+    "pretest": "npm run build",
+    "pretest:coverage": "npm run build",
+    "test:coverage": "node scripts/test-coverage.mjs",
+    "lint": "eslint src api server.mjs worker/handler.js scripts tests eslint.config.js",
+    "check": "npm run lint && npm run format:check && npm run test:coverage && npm run validate"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "axe-core": "^4.14.1",
     "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "fake-indexeddb": "^6.2.9",
+    "globals": "^17.15.0",
     "jsdom": "^29.1.1",
     "prettier": "^3.10.2"
   }

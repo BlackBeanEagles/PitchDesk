@@ -17,6 +17,10 @@ async function request(route, body, headers = {}) {
     setHeader(k, v) {
       this.headers[k.toLowerCase()] = v;
     },
+    writeHead(code, headers) {
+      this.statusCode = code;
+      Object.entries(headers).forEach(([k, v]) => this.setHeader(k, v));
+    },
     write(value) {
       this.output += value;
     },

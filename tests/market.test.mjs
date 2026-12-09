@@ -76,6 +76,13 @@ test("official excerpts preserve normalised text and locators with a per-page wo
   );
   assert.equal(p[0].locator, "Paragraph 1 in extracted main content");
   assert.ok(!p.some((p) => p.text.includes("999")));
+  assert.throws(
+    () =>
+      extractOfficialPassages(
+        "<p>The company is headquartered in Mumbai with offices throughout the world.</p>",
+      ),
+    /No readable/,
+  );
   const long = extractOfficialPassages(
     "<p>Revenue " + Array(300).fill("growth").join(" ") + "</p>",
   );
