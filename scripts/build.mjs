@@ -1,11 +1,11 @@
 import {readFile,mkdir,writeFile,copyFile} from 'node:fs/promises';
 const root=new URL('../',import.meta.url);
 const read=path=>readFile(new URL(path,root),'utf8');
-const [shell,css,light,app,engine,sample,views,api,handler]=await Promise.all(['src/index.html','src/styles.css','src/light.css','src/app.js','src/engine.js','src/sample.js','src/views.js','src/api.js','worker/handler.js'].map(read));
+const [shell,css,light,pageStyles,app,engine,sample,views,pages,api,handler]=await Promise.all(['src/index.html','src/styles.css','src/light.css','src/pages.css','src/app.js','src/engine.js','src/sample.js','src/views.js','src/pages.js','src/api.js','worker/handler.js'].map(read));
 const heroAsset=await readFile(new URL('assets/financial-district.webp',root));
 const strip=s=>s.replace(/^import .*?;\r?\n/gm,'').replace(/^export (?!default)/gm,'');
-const clientJS=`${strip(engine)}\n${strip(sample)}\n${strip(views)}\n${strip(app)}`;
-const html=shell.replace('/* APP_CSS */',css+'\n'+light).replace('/* APP_JS */',clientJS.replace(/<\/script/gi,'<\\/script'));
+const clientJS=`${strip(engine)}\n${strip(sample)}\n${strip(views)}\n${strip(pages)}\n${strip(app)}`;
+const html=shell.replace('/* APP_CSS */',css+'\n'+light+'\n'+pageStyles).replace('/* APP_JS */',clientJS.replace(/<\/script/gi,'<\\/script'));
 await mkdir(new URL('dist/server/',root),{recursive:true});await mkdir(new URL('dist/.openai/',root),{recursive:true});
 const worker=`${strip(engine)}\n${strip(api)}\nconst APP_HTML=${JSON.stringify(html)};\nconst HERO_WEBP=${JSON.stringify(heroAsset.toString('base64'))};\n${handler}`;
 await writeFile(new URL('dist/client.html',root),html);

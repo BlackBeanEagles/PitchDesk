@@ -46,7 +46,11 @@ Source labels are an important trust boundary: filing, exchange and macro are tr
 
 ## Implementation
 
-The frontend opens on a light client-facing homepage with an original financial-district hero image, an interactive evidence/debate/risk showcase, a live workspace snapshot and FAQs. Clients can enter the detailed light research workspace through clear entry points. Research includes live company/sector search, a browser-persisted watchlist, 20/40/all-history chart ranges, full source-type filtering and workflow navigation. Shock drafts are retained when navigating between views. All displayed values come from the current workspace; no live-market status is implied. Watchlists are stored separately as browser UI preferences. The platform showcase supports arrow-key navigation; the mobile menu supports Escape. See assets/README.md for visual references and the original image-generation prompt.
+The frontend opens on a clean light homepage: the original financial-district hero, a compact evidence/debate/risk showcase and an About entry point. Detailed context, research-role profiles, methodology, limitations and FAQs live on the dedicated About page. The Agent desk has separate Fundamentals, Market, Skeptic and Judge tabs with their own interpretations, probabilities and cited passages. The judge tab also compares the three analyst estimates. "Commit judge forecast" always saves the judge's final probability, not the currently selected analyst estimate.
+
+Research includes live company/sector search, a browser-persisted watchlist, 20/40/all-history chart ranges, full source-type filtering and workflow navigation. Shock drafts survive navigation. Displayed values come from the current workspace. Watchlists are separate browser UI preferences. Agent tabs and the platform showcase support arrow keys, Home and End; the mobile menu supports Escape. See assets/README.md for visual references and the original image-generation prompt.
+
+Shareable routes include `#about`, `#agents/fundamentals`, `#agents/market`, `#agents/skeptic` and `#agents/judge`. Workspace routes can include a company, for example `#agents/market?company=A04`. Refresh and browser Back restore the selected route; model outputs still reset to the disclosed rules baseline on a full reload.
 
 * `src/engine.js`: dataset validation, cutoff filtering, evidence and feed classification, rules baseline, local-agent orchestration, deterministic allocation, risk checks and Brier score.
 * `src/api.js`: shared analysis API.
@@ -54,6 +58,7 @@ The frontend opens on a light client-facing homepage with an original financial-
 * `src/app.js`, `src/index.html`, `src/styles.css`: responsive UI, source inspection, English/Hindi explanations, dataset imports, browser persistence and exports.
 * `src/views.js`: overview, workflow, research-universe and icon components.
 * `src/light.css`: light visual identity and client-facing homepage composition.
+* `src/pages.js`, `src/pages.css`: focused agent profiles/tabs and the dedicated About page.
 * `assets/financial-district.webp`: optimised original generated hero image, bundled into the hosted Worker and served locally.
 * `src/sample.js`: reproducible synthetic fixtures.
 * `scripts/build.mjs`: dependency-free bundling.
