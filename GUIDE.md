@@ -46,13 +46,15 @@ Source labels are an important trust boundary: filing, exchange and macro are tr
 
 ## Implementation
 
-The frontend opens on an Overview with active-snapshot metrics, a research radar, forecast distribution and prioritised feed alerts. Research includes live company/sector search, a browser-persisted watchlist, 20/40/all-history chart ranges, full source-type filtering and workflow navigation. Shock drafts are retained when navigating between views. All displayed values come from the current workspace; no live-market status is implied. Watchlists are stored separately as browser UI preferences.
+The frontend opens on a light client-facing homepage with an original financial-district hero image, an interactive evidence/debate/risk showcase, a live workspace snapshot and FAQs. Clients can enter the detailed light research workspace through clear entry points. Research includes live company/sector search, a browser-persisted watchlist, 20/40/all-history chart ranges, full source-type filtering and workflow navigation. Shock drafts are retained when navigating between views. All displayed values come from the current workspace; no live-market status is implied. Watchlists are stored separately as browser UI preferences. The platform showcase supports arrow-key navigation; the mobile menu supports Escape. See assets/README.md for visual references and the original image-generation prompt.
 
 * `src/engine.js`: dataset validation, cutoff filtering, evidence and feed classification, rules baseline, local-agent orchestration, deterministic allocation, risk checks and Brier score.
 * `src/api.js`: shared analysis API.
 * `server.mjs`: local HTTP server and fixed-origin Ollama bridge.
 * `src/app.js`, `src/index.html`, `src/styles.css`: responsive UI, source inspection, English/Hindi explanations, dataset imports, browser persistence and exports.
 * `src/views.js`: overview, workflow, research-universe and icon components.
+* `src/light.css`: light visual identity and client-facing homepage composition.
+* `assets/financial-district.webp`: optimised original generated hero image, bundled into the hosted Worker and served locally.
 * `src/sample.js`: reproducible synthetic fixtures.
 * `scripts/build.mjs`: dependency-free bundling.
 * `worker/handler.js`: hosted API. `worker/index.js` and `dist/` are generated; edit source modules instead.

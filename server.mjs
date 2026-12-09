@@ -21,6 +21,7 @@ const server=http.createServer(async(req,res)=>{
     if(req.headers.origin&&!['http://127.0.0.1:'+PORT,'http://localhost:'+PORT].includes(req.headers.origin))return send(res,403,{error:'Cross-origin request rejected.'});
     const path=new URL(req.url,`http://127.0.0.1:${PORT}`).pathname;
     if(req.method==='GET'&&path==='/')return send(res,200,await readFile(new URL('./dist/client.html',import.meta.url),'utf8'),'text/html');
+    if(req.method==='GET'&&path==='/assets/financial-district.webp')return send(res,200,await readFile(new URL('./assets/financial-district.webp',import.meta.url)),'image/webp');
     if(req.method==='GET'&&path==='/api/status'){
       try{return send(res,200,{local:true,ollama:true,models:await models()});}catch{return send(res,200,{local:true,ollama:false,models:[],message:'Start Ollama to enable local agents.'});}
     }

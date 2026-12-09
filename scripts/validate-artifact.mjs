@@ -23,3 +23,14 @@ assert.equal(
 );
 
 console.log("Artifact is valid ESM and exports default.fetch");
+const heroResponse=await workerModule.default.fetch(new Request('https://signaldesk.test/assets/financial-district.webp'));
+assert.equal(heroResponse.status,200);
+assert.equal(heroResponse.headers.get('Content-Type'),'image/webp');
+const heroBytes=new Uint8Array(await heroResponse.arrayBuffer());
+assert.equal(new TextDecoder().decode(heroBytes.slice(0,4)),'RIFF');
+assert.equal(new TextDecoder().decode(heroBytes.slice(8,12)),'WEBP');
+assert.ok(heroBytes.length>1000,'Hero asset must be bundled into the deployed Worker.');
+const homeResponse=await workerModule.default.fetch(new Request('https://signaldesk.test/'));
+assert.equal(homeResponse.status,200);
+assert.ok((await homeResponse.text()).includes('/assets/financial-district.webp'));
+console.log('Hosted homepage and bundled WebP image routes passed.');
