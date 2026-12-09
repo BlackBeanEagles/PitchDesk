@@ -1,19 +1,59 @@
-# SignalDesk
+# SignalDesk / PitchDesk
 
-An evidence-backed research desk with local Ollama agents, a forecast ledger, paper portfolio stress testing and beginner explanations.
+Evidence-backed Indian equity research, three analyst perspectives and a judge, a forecast ledger, paper portfolio controls and shock comparisons.
 
-See [GUIDE.md](GUIDE.md) for setup, dataset schema, architecture, limits, validation and demo instructions.
+**Submission deployment:** [pitch-desk-snowy.vercel.app](https://pitch-desk-snowy.vercel.app/) · [Repository](https://github.com/BlackBeanEagles/PitchDesk)
 
-```
+## Real market data
+
+The app fetches real **RELIANCE.NS, INFY.NS and TCS.NS** daily history with **NIFTY 50 (`^NSEI`)** as its benchmark. New browsers request real data automatically. Existing workspaces are preserved: use **Load real Indian market data** or **Refresh market data** in the Data room. A failed fetch shows an error and preserves existing data. Synthetic 12/50-company datasets remain explicitly labelled optional demos.
+
+- **Prices:** [Yahoo Finance chart API](https://query1.finance.yahoo.com/v8/finance/chart/RELIANCE.NS?range=6mo&interval=1d). Six months by default; the server also permits one year. Raw daily closes and volumes, actual trading dates, retrieval time, source URLs and freshness labels are retained. Daily timestamps identify provider bars, not a live trade. Data may be delayed or incomplete.
+- **Company passages:** [Reliance financial results](https://www.ril.com/news-media/press-releases/financial-and-operational-performance-reliance-industries-limited-ril-2), [Infosys investor FAQ](https://www.infosys.com/investors/shareholder-services/faqs.html), [TCS investor FAQ](https://www.tcs.com/investor-relations/investor-faqs). The connector extracts actual, whitespace-normalised paragraphs/table rows with locators, URLs and retrieval times. FAQ pages are labelled company sources, not exchange filings. Publication dates appear only when supplied; an old result does not become current because it was retrieved today.
+- **News:** [Yahoo Finance RSS](https://feeds.finance.yahoo.com/rss/2.0/headline?s=INFY.NS&region=IN&lang=en-IN). Only actual feed headlines, links and supplied publication dates are retained. Headlines are held as unverified claims and do not influence forecasts.
+
+Source dialogs, agent citations and downloadable reports expose retained passages and provenance. Price evidence is explicitly described as values extracted from the linked JSON payload. Missing company sources generate visible warnings; nothing is invented to replace them. Company-page excerpts are capped at 150 words per page.
+
+Respect provider terms and applicable permissions. Yahoo data access is intended for personal research; this project grants no redistribution or commercial data rights. See [Yahoo terms](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html) and [yfinance's data-use notice](https://ranaroussi.github.io/yfinance/). No paid feed, brokerage execution or API key is included.
+
+## Run locally with Ollama
+
+Requires Node.js 22, npm and an installed Ollama model.
+
+```sh
+npm ci
+npm run build
+ollama pull gemma3:4b
 ollama serve
-node scripts/build.mjs
-node server.mjs
 ```
 
-Open http://127.0.0.1:4173. No npm installation or API key is needed. On this Windows computer, Start-SignalDesk.cmd finds the bundled Node runtime.
+In another terminal:
 
-The official market dataset has not been supplied. Included data is synthetic. Hosted previews use labelled deterministic rules; local Ollama executes three analyst calls and a judge call.
+```sh
+npm start
+```
 
-AI coding assistant: OpenAI Codex. Research inference: Ollama when enabled. Education and paper trading only; forecasts are uncalibrated and returns are not promised.
+Open `http://127.0.0.1:4173`, fetch market data, choose **Ollama** in Settings and run research. Three separate analyst calls run before the judge. Invalid citations and unavailable inference fail explicitly. Model licences and hardware requirements apply. `Start-SignalDesk.cmd` is a Windows shortcut after dependencies are installed.
 
-The enhanced workspace includes streamed agent progress, 20 saved research sessions in browser IndexedDB, before/after shock comparisons, a five-step guided tour, and a printable client report with exact source passages. The Data room validates JSON and maps price CSV columns, reviews coverage before import, and provides a fully synthetic 50-company demo. Official organiser files remain pending.
+The Vercel deployment uses **labelled deterministic rules**, with no hosted LLM or connection to a visitor's local Ollama. This distinction is visible in the app and reports. Local Ollama is the model-backed demonstration; the public site demonstrates data, workflow and controls.
+
+## Handbook alignment
+
+Updated rules permit a chosen live or historical Indian market source. This implementation uses fetched daily history; no organiser dataset is pending. The rubric emphasises forecast/reasoning quality (20), citation accuracy (20), manipulation resistance (20), risk management (15), explainability/UX (15), and engineering/cost (10).
+
+Fundamentals, Market and Skeptic agents expose separate reasoning; the Judge combines admitted evidence with uncertainty. Probability forecasts, source inspection, injection/rumour rejection, position/sector/cash controls and shock comparisons remain central. Brier scores and historical replay are optional diagnostics, not claimed competition scoring targets or evidence of investment skill.
+
+## Quality and verification
+
+```sh
+npm run build
+npm test
+npm run validate
+npm run format:check
+```
+
+Tests cover cutoff leakage, malicious source text, citation validation, independent model contexts, portfolio constraints, session restoration, streaming, real-data parsing, provider failures and keyboard focus. Automated axe checks inspect all 13 page routes for names, landmarks and semantics. JSDOM cannot assess rendered contrast/layout; manual browser review is also required. Automated checks do not establish full WCAG conformance.
+
+The frontend provides labelled controls, keyboard agent tabs, visible focus, a working skip link, persistent progress announcements, reduced-motion support and table alternatives for charts. Source modules are bundled with esbuild into hashed JS/CSS assets. No runtime dependency ships to the browser. The script CSP permits same-origin scripts only; backend provider URLs are fixed, with timeouts and response limits. CI repeats formatting, build, tests, artifact validation and dependency auditing.
+
+See [GUIDE.md](GUIDE.md) for architecture, schema, deployment and limitations. AI coding assistant: **OpenAI Codex**. Research inference: **Ollama** when enabled. Education and paper trading only; forecasts are uncertain and uncalibrated, with no promised returns.

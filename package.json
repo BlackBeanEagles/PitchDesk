@@ -2,12 +2,22 @@
   "name": "signaldesk",
   "private": true,
   "type": "module",
-  "engines": { "node": "22.x" },
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "start": "node server.mjs",
     "dev": "node server.mjs",
     "test": "node --test tests/*.test.mjs",
     "build": "node scripts/build.mjs",
-    "validate": "node scripts/validate-artifact.mjs"
+    "validate": "node scripts/validate-artifact.mjs",
+    "format": "prettier --write src api server.mjs worker/handler.js scripts tests README.md GUIDE.md package.json vercel.json .github",
+    "format:check": "prettier --check src api server.mjs worker/handler.js scripts tests README.md GUIDE.md package.json vercel.json .github"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.10.2"
   }
 }

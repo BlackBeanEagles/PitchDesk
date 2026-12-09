@@ -1,0 +1,7 @@
+node_modules/
+public/
+dist/
+worker/index.js
+examples/*.json
+assets/
+package-lock.json

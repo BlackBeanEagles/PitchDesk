@@ -1,18 +1,93 @@
-import {readFile,mkdir,writeFile,copyFile} from 'node:fs/promises';
-const root=new URL('../',import.meta.url);
-const read=path=>readFile(new URL(path,root),'utf8');
-const [shell,css,light,pageStyles,app,engine,sample,views,pages,api,handler,workflows,enhancements,enhancementStyles,atmosphere]=await Promise.all(['src/index.html','src/styles.css','src/light.css','src/pages.css','src/app.js','src/engine.js','src/sample.js','src/views.js','src/pages.js','src/api.js','worker/handler.js','src/workflows.js','src/enhancements.js','src/enhancements.css','src/atmosphere.css'].map(read));
-const heroAsset=await readFile(new URL('assets/financial-district.webp',root));
-const strip=s=>s.replace(/^import .*?;\r?\n/gm,'').replace(/^export (?!default)/gm,'');
-const clientJS=`${strip(engine)}\n${strip(sample)}\n${strip(views)}\n${strip(pages)}\n${strip(workflows)}\n${strip(enhancements)}\n${strip(app)}`;
-const html=shell.replace('/* APP_CSS */',css+'\n'+light+'\n'+pageStyles+'\n'+enhancementStyles+'\n'+atmosphere).replace('/* APP_JS */',clientJS.replace(/<\/script/gi,'<\\/script'));
-await mkdir(new URL('dist/server/',root),{recursive:true});await mkdir(new URL('dist/.openai/',root),{recursive:true});
-const worker=`${strip(engine)}\n${strip(api)}\nconst APP_HTML=${JSON.stringify(html)};\nconst HERO_WEBP=${JSON.stringify(heroAsset.toString('base64'))};\n${handler}`;
-await writeFile(new URL('dist/client.html',root),html);
-await mkdir(new URL('public/assets/',root),{recursive:true});
-await writeFile(new URL('public/index.html',root),html);
-await copyFile(new URL('assets/financial-district.webp',root),new URL('public/assets/financial-district.webp',root));
-await writeFile(new URL('dist/server/index.js',root),worker);
-await writeFile(new URL('worker/index.js',root),worker);
-await copyFile(new URL('.openai/hosting.json',root),new URL('dist/.openai/hosting.json',root));
-console.log(`Built SignalDesk: ${(Buffer.byteLength(worker)/1024).toFixed(1)} KB Worker; local + hosted share the same engine.`);
+import { readFile, mkdir, writeFile, copyFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
+import { build } from "esbuild";
+
+const root = new URL("../", import.meta.url),
+  at = (path) => new URL(path, root),
+  read = (path) => readFile(at(path), "utf8");
+const styleFiles = [
+  "src/styles.css",
+  "src/light.css",
+  "src/pages.css",
+  "src/enhancements.css",
+  "src/atmosphere.css",
+  "src/accessibility.css",
+];
+const [shell, styles, hero, client] = await Promise.all([
+  read("src/index.html"),
+  Promise.all(styleFiles.map(read)),
+  readFile(at("assets/financial-district.webp")),
+  build({
+    absWorkingDir: fileURLToPath(root),
+    entryPoints: ["src/app.js"],
+    bundle: true,
+    write: false,
+    format: "iife",
+    platform: "browser",
+    target: "es2022",
+    minify: true,
+    legalComments: "none",
+  }),
+]);
+const js = client.outputFiles[0].text;
+const css = (
+  await build({
+    stdin: { contents: styles.join("\n"), loader: "css" },
+    write: false,
+    minify: true,
+  })
+).outputFiles[0].text;
+const digest = (value) =>
+  createHash("sha256").update(value).digest("hex").slice(0, 12);
+const jsPath = `/assets/app-${digest(js)}.js`,
+  cssPath = `/assets/app-${digest(css)}.css`;
+const html = shell
+  .replace(
+    /<style>\s*\/\* APP_CSS \*\/\s*<\/style>/,
+    `<link rel="stylesheet" href="${cssPath}">`,
+  )
+  .replace(
+    /<script type="module">\s*\/\* APP_JS \*\/\s*<\/script>/,
+    `<script type="module" src="${jsPath}"></script>`,
+  );
+if (html.includes("APP_JS") || html.includes("APP_CSS"))
+  throw new Error("Build failed to replace frontend asset placeholders.");
+const worker = await build({
+  absWorkingDir: fileURLToPath(root),
+  entryPoints: ["worker/handler.js"],
+  bundle: true,
+  write: false,
+  format: "esm",
+  platform: "browser",
+  target: "es2022",
+  legalComments: "none",
+  define: {
+    APP_HTML: JSON.stringify(html),
+    HERO_WEBP: JSON.stringify(hero.toString("base64")),
+    JS_ASSET_PATH: JSON.stringify(jsPath),
+    CSS_ASSET_PATH: JSON.stringify(cssPath),
+    APP_JS: JSON.stringify(js),
+    APP_CSS: JSON.stringify(css),
+  },
+});
+await Promise.all([
+  mkdir(at("dist/server/"), { recursive: true }),
+  mkdir(at("dist/.openai/"), { recursive: true }),
+  mkdir(at("public/assets/"), { recursive: true }),
+]);
+await Promise.all([
+  writeFile(at("dist/client.html"), html),
+  writeFile(at("public/index.html"), html),
+  writeFile(at("public" + jsPath), js),
+  writeFile(at("public" + cssPath), css),
+  writeFile(at("dist/server/index.js"), worker.outputFiles[0].text),
+  copyFile(
+    at("assets/financial-district.webp"),
+    at("public/assets/financial-district.webp"),
+  ),
+  copyFile(at(".openai/hosting.json"), at("dist/.openai/hosting.json")),
+]);
+console.log(
+  `Built SignalDesk: ${(Buffer.byteLength(js) / 1024).toFixed(1)} KB JS; ${(Buffer.byteLength(css) / 1024).toFixed(1)} KB CSS. Hashed assets; shared research engine.`,
+);

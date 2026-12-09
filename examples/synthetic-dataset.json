@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "name": "Time Machine · synthetic sandbox",
+  "name": "Time Machine · 12-company synthetic sandbox",
   "synthetic": true,
   "cutoff": 99,
   "horizonBars": 20,

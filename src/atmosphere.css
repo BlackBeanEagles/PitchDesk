@@ -1,9 +1,545 @@
 /* One original financial-district photograph spans every route and viewport. */
-html{background:#e9f1f6}body{background:transparent}#app{position:relative;isolation:isolate;min-height:100svh}.app-backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#e8f1f7}.app-backdrop img{width:100%;height:100%;object-fit:cover;object-position:50% 74%;display:block}.app-backdrop:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,250,254,.17),rgba(235,245,253,.06) 48%,rgba(239,247,252,.14))}.app-backdrop.workspace-backdrop:after{background:linear-gradient(135deg,rgba(247,251,254,.83),rgba(239,247,253,.66) 50%,rgba(234,245,251,.40))}.client-home,.research-workspace,.app-main{background:transparent}.client-header{background:#f9fcfead;border-bottom:1px solid #ffffff9e;backdrop-filter:blur(20px)}.client-header-inner{height:86px;max-width:1540px;padding:0 48px}.client-nav button{color:#365970}.client-header-actions .button{background:#fcfeffab;border-color:#b9ccd9}.client-content{max-width:none;padding:0 0 28px}.client-hero{background:transparent;border-radius:0;margin:0;min-height:max(680px,calc(100svh - 86px));overflow:visible;display:flex;align-items:flex-start;justify-content:center}.client-hero-photo{display:none}.client-hero-copy{padding:clamp(55px,8vh,110px) 28px 210px;max-width:1010px}.client-hero h1{font-size:clamp(3.6rem,6.2vw,6.25rem);line-height:1.05;letter-spacing:-4px;color:#163c56;text-shadow:0 2px 25px #ffffff35}.client-hero h1 em{color:#4b7892}.client-hero-copy>p{font-size:1.1rem;line-height:1.85;max-width:49ch;color:#3c6078;margin-top:26px}.hero-overline{font-size:.72rem;background:#ffffff5e;backdrop-filter:blur(10px);border-color:#ffffffa6;letter-spacing:1.6px;padding:9px 15px;color:#345b75}.client-hero-actions{margin-top:31px;gap:14px}.client-hero-actions .button{padding:15px 24px;font-size:.94rem;min-height:52px;box-shadow:0 6px 18px #173e5310}.client-hero-actions .button.primary{background:#173e58;border-color:#173e58}.client-hero-actions .hero-secondary{background:#f8fcff99;backdrop-filter:blur(10px);border-color:#ffffffc7}.client-hero-disclosure{background:#ffffff5e;border-color:#ffffff85;font-size:.78rem;color:#3f6278;margin-top:20px;backdrop-filter:blur(8px)}.client-principles{max-width:1290px;margin:0 auto;background:#f9fdffdc;backdrop-filter:blur(18px);border:1px solid #ffffffce;border-radius:14px;padding:27px 32px;box-shadow:0 12px 36px #244c6810}.client-approach{max-width:1290px;margin:36px auto 0;padding:54px 48px;background:#fbfdfff2;backdrop-filter:blur(16px);border:1px solid #ffffffd9;border-radius:18px;box-shadow:0 16px 55px #163f5c0b}.home-about-link{max-width:1290px;margin:24px auto 0;padding:35px 38px;background:#f9fcffea;backdrop-filter:blur(16px);border:1px solid #ffffffdb;border-radius:16px}.client-content>.footer{max-width:1290px;margin:30px auto 0;padding:25px 25px 0;border-top:1px solid #a5bfcf66;color:#36596e}.client-content>.footer p,.client-content>.footer .footer-meta{color:#44677d}.first-tour{display:block;width:fit-content;max-width:calc(100% - 40px);margin:24px auto 0;padding:11px 20px;background:#f8fcffe8;border:1px solid #fff;border-radius:100px;color:#365f78;box-shadow:0 4px 16px #204c6510}.sidebar{background:#fafdfff0;backdrop-filter:blur(20px);border-right:1px solid #ffffffc7}.topbar{background:#fafdffe3;backdrop-filter:blur(16px);border-bottom:1px solid #ffffffc7}.page-heading{padding:6px 0 10px}.page-heading h1{font-weight:500;letter-spacing:-1px}.panel,.stat,.agent-card,.agent-opinion,.agent-evidence,.agent-comparison,.agent-mandate,.run-activity,.tour-shell{background:#ffffffed;border-color:#ffffffd9;box-shadow:0 8px 26px #1c4a6510}.runbar{background:#f3f9fce3;backdrop-filter:blur(15px);border-color:#ffffffdb;box-shadow:0 4px 20px #204c6508}.research-workspace .content{padding-top:30px}.research-workspace .footer{padding:22px 20px;background:#fafdffbf;backdrop-filter:blur(12px);border-radius:14px;border:1px solid #ffffffb0}.about-intro,.about-purpose,.about-agents,.about-process,.about-boundaries,.about-faq,.about-closing{max-width:1290px;margin-left:auto;margin-right:auto;background:#fbfdfff2;border:1px solid #ffffffcf;backdrop-filter:blur(15px);border-radius:18px}.about-intro{margin-top:36px;padding:50px!important;gap:50px}.about-purpose,.about-agents,.about-process,.about-boundaries,.about-faq{margin-top:26px;padding:45px!important}.about-closing{margin-top:26px;padding:40px!important}.about-photo{border-radius:12px}.report-paper{background:#fff;box-shadow:0 12px 40px #204c6514}.report-toolbar{padding:24px;border:1px solid #ffffffb0;background:#fafdffdb;backdrop-filter:blur(12px);border-radius:16px}.comparison-picker{max-width:600px}button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}@media(prefers-reduced-motion:reduce){button{transition:none}}
-@media(min-width:1600px){.app-backdrop img{object-position:50% 70%}.client-hero-copy{padding-top:10vh}}
-@media(max-width:1400px){.client-principles,.client-approach,.home-about-link,.client-content>.footer,.about-intro,.about-purpose,.about-agents,.about-process,.about-boundaries,.about-faq,.about-closing{max-width:calc(100% - 72px)}}
-@media(max-width:1000px){.client-header-inner{padding:0 28px}.client-hero h1{font-size:4.7rem;letter-spacing:-3px}.client-hero-copy{padding-top:70px}.client-approach{padding:40px 30px}.client-principles{padding:25px}.client-principles,.client-approach,.home-about-link,.client-content>.footer,.about-intro,.about-purpose,.about-agents,.about-process,.about-boundaries,.about-faq,.about-closing{max-width:calc(100% - 40px)}.about-intro{padding:35px!important;gap:28px}}
-@media(max-width:700px){.client-header-inner{height:76px;padding:0 21px}.client-hero{min-height:max(740px,calc(100svh - 76px));display:block}.client-hero-copy{padding:54px 20px 210px}.client-hero h1{font-size:3.9rem;letter-spacing:-2.8px;margin-top:24px}.client-hero-copy>p{font-size:1rem;max-width:35ch;margin-top:23px;line-height:1.85}.client-hero-actions{margin-top:25px;gap:10px}.client-hero-actions .button{font-size:.85rem;min-height:48px;padding:13px 19px}.hero-overline{font-size:.64rem;letter-spacing:1.1px;padding:8px 12px}.client-hero-disclosure{font-size:.7rem;padding:7px 11px;max-width:32ch;line-height:1.7}.app-backdrop img{object-position:52% 78%}.app-backdrop.workspace-backdrop:after{background:linear-gradient(135deg,#f7fbfeed,#eef7fcbb 70%,#eaf4fb80)}.client-principles,.client-approach,.home-about-link,.client-content>.footer,.about-intro,.about-purpose,.about-agents,.about-process,.about-boundaries,.about-faq,.about-closing{max-width:calc(100% - 28px)}.client-principles{padding:22px 14px;gap:16px 9px;border-radius:12px}.client-approach{margin-top:22px;padding:31px 22px;border-radius:14px}.section-heading h2{font-size:2.5rem}.home-about-link{padding:27px 24px;margin-top:20px}.client-content>.footer{padding:20px 9px 0}.about-intro{margin-top:20px;padding:28px 23px!important}.about-purpose,.about-agents,.about-process,.about-boundaries,.about-faq,.about-closing{padding:28px 23px!important;margin-top:20px}.about-intro h1{font-size:2.6rem}.report-toolbar{padding:20px}.client-content{padding-bottom:20px}}
-@media(max-width:400px){.client-header-inner{padding:0 16px}.client-header-actions .button{padding:10px 12px}.client-hero-copy{padding-left:17px;padding-right:17px}.client-hero h1{font-size:3.25rem;letter-spacing:-2px}.client-hero-copy>p{font-size:.94rem}.client-hero-actions{flex-direction:column}.client-hero-actions .button{font-size:.82rem;width:auto}.hero-overline{font-size:.59rem}.client-hero{min-height:740px}.client-principles{padding:21px 12px}.client-approach{padding:28px 18px}.section-heading h2{font-size:2.2rem}}
-.client-header-actions .button.primary{background:#183f5c;border-color:#183f5c;color:#fff}.client-header-actions .button.primary:hover{background:#275b7e;border-color:#275b7e}.client-content>.footer{background:#f9fcffed;border:1px solid #ffffffc7;backdrop-filter:blur(16px);border-radius:14px;padding:24px}.client-content>.footer p,.client-content>.footer .footer-meta{color:#48647a}.client-menu-toggle{color:#234d68;background:#fafdffde}
-@media print{html,body{background:white!important}.app-backdrop{display:none!important}.report-paper{box-shadow:none}.report-toolbar{display:none!important}}
+html {
+  background: #e9f1f6;
+}
+body {
+  background: transparent;
+}
+#app {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+}
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: #e8f1f7;
+}
+.app-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 74%;
+  display: block;
+}
+.app-backdrop:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(244, 250, 254, 0.17),
+    rgba(235, 245, 253, 0.06) 48%,
+    rgba(239, 247, 252, 0.14)
+  );
+}
+.app-backdrop.workspace-backdrop:after {
+  background: linear-gradient(
+    135deg,
+    rgba(247, 251, 254, 0.83),
+    rgba(239, 247, 253, 0.66) 50%,
+    rgba(234, 245, 251, 0.4)
+  );
+}
+.client-home,
+.research-workspace,
+.app-main {
+  background: transparent;
+}
+.client-header {
+  background: #f9fcfead;
+  border-bottom: 1px solid #ffffff9e;
+  backdrop-filter: blur(20px);
+}
+.client-header-inner {
+  height: 86px;
+  max-width: 1540px;
+  padding: 0 48px;
+}
+.client-nav button {
+  color: #365970;
+}
+.client-header-actions .button {
+  background: #fcfeffab;
+  border-color: #b9ccd9;
+}
+.client-content {
+  max-width: none;
+  padding: 0 0 28px;
+}
+.client-hero {
+  background: transparent;
+  border-radius: 0;
+  margin: 0;
+  min-height: max(680px, calc(100svh - 86px));
+  overflow: visible;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.client-hero-photo {
+  display: none;
+}
+.client-hero-copy {
+  padding: clamp(55px, 8vh, 110px) 28px 210px;
+  max-width: 1010px;
+}
+.client-hero h1 {
+  font-size: clamp(3.6rem, 6.2vw, 6.25rem);
+  line-height: 1.05;
+  letter-spacing: -4px;
+  color: #163c56;
+  text-shadow: 0 2px 25px #ffffff35;
+}
+.client-hero h1 em {
+  color: #4b7892;
+}
+.client-hero-copy > p {
+  font-size: 1.1rem;
+  line-height: 1.85;
+  max-width: 49ch;
+  color: #3c6078;
+  margin-top: 26px;
+}
+.hero-overline {
+  font-size: 0.72rem;
+  background: #ffffff5e;
+  backdrop-filter: blur(10px);
+  border-color: #ffffffa6;
+  letter-spacing: 1.6px;
+  padding: 9px 15px;
+  color: #345b75;
+}
+.client-hero-actions {
+  margin-top: 31px;
+  gap: 14px;
+}
+.client-hero-actions .button {
+  padding: 15px 24px;
+  font-size: 0.94rem;
+  min-height: 52px;
+  box-shadow: 0 6px 18px #173e5310;
+}
+.client-hero-actions .button.primary {
+  background: #173e58;
+  border-color: #173e58;
+}
+.client-hero-actions .hero-secondary {
+  background: #f8fcff99;
+  backdrop-filter: blur(10px);
+  border-color: #ffffffc7;
+}
+.client-hero-disclosure {
+  background: #ffffff5e;
+  border-color: #ffffff85;
+  font-size: 0.78rem;
+  color: #3f6278;
+  margin-top: 20px;
+  backdrop-filter: blur(8px);
+}
+.client-principles {
+  max-width: 1290px;
+  margin: 0 auto;
+  background: #f9fdffdc;
+  backdrop-filter: blur(18px);
+  border: 1px solid #ffffffce;
+  border-radius: 14px;
+  padding: 27px 32px;
+  box-shadow: 0 12px 36px #244c6810;
+}
+.client-approach {
+  max-width: 1290px;
+  margin: 36px auto 0;
+  padding: 54px 48px;
+  background: #fbfdfff2;
+  backdrop-filter: blur(16px);
+  border: 1px solid #ffffffd9;
+  border-radius: 18px;
+  box-shadow: 0 16px 55px #163f5c0b;
+}
+.home-about-link {
+  max-width: 1290px;
+  margin: 24px auto 0;
+  padding: 35px 38px;
+  background: #f9fcffea;
+  backdrop-filter: blur(16px);
+  border: 1px solid #ffffffdb;
+  border-radius: 16px;
+}
+.client-content > .footer {
+  max-width: 1290px;
+  margin: 30px auto 0;
+  padding: 25px 25px 0;
+  border-top: 1px solid #a5bfcf66;
+  color: #36596e;
+}
+.client-content > .footer p,
+.client-content > .footer .footer-meta {
+  color: #44677d;
+}
+.first-tour {
+  display: block;
+  width: fit-content;
+  max-width: calc(100% - 40px);
+  margin: 24px auto 0;
+  padding: 11px 20px;
+  background: #f8fcffe8;
+  border: 1px solid #fff;
+  border-radius: 100px;
+  color: #365f78;
+  box-shadow: 0 4px 16px #204c6510;
+}
+.sidebar {
+  background: #fafdfff0;
+  backdrop-filter: blur(20px);
+  border-right: 1px solid #ffffffc7;
+}
+.topbar {
+  background: #fafdffe3;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #ffffffc7;
+}
+.page-heading {
+  padding: 6px 0 10px;
+}
+.page-heading h1 {
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+.panel,
+.stat,
+.agent-card,
+.agent-opinion,
+.agent-evidence,
+.agent-comparison,
+.agent-mandate,
+.run-activity,
+.tour-shell {
+  background: #ffffffed;
+  border-color: #ffffffd9;
+  box-shadow: 0 8px 26px #1c4a6510;
+}
+.runbar {
+  background: #f3f9fce3;
+  backdrop-filter: blur(15px);
+  border-color: #ffffffdb;
+  box-shadow: 0 4px 20px #204c6508;
+}
+.research-workspace .content {
+  padding-top: 30px;
+}
+.research-workspace .footer {
+  padding: 22px 20px;
+  background: #fafdffbf;
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  border: 1px solid #ffffffb0;
+}
+.about-intro,
+.about-purpose,
+.about-agents,
+.about-process,
+.about-boundaries,
+.about-faq,
+.about-closing {
+  max-width: 1290px;
+  margin-left: auto;
+  margin-right: auto;
+  background: #fbfdfff2;
+  border: 1px solid #ffffffcf;
+  backdrop-filter: blur(15px);
+  border-radius: 18px;
+}
+.about-intro {
+  margin-top: 36px;
+  padding: 50px !important;
+  gap: 50px;
+}
+.about-purpose,
+.about-agents,
+.about-process,
+.about-boundaries,
+.about-faq {
+  margin-top: 26px;
+  padding: 45px !important;
+}
+.about-closing {
+  margin-top: 26px;
+  padding: 40px !important;
+}
+.about-photo {
+  border-radius: 12px;
+}
+.report-paper {
+  background: #fff;
+  box-shadow: 0 12px 40px #204c6514;
+}
+.report-toolbar {
+  padding: 24px;
+  border: 1px solid #ffffffb0;
+  background: #fafdffdb;
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+}
+.comparison-picker {
+  max-width: 600px;
+}
+button,
+a,
+input,
+select,
+textarea,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
+@media (min-width: 1600px) {
+  .app-backdrop img {
+    object-position: 50% 70%;
+  }
+  .client-hero-copy {
+    padding-top: 10vh;
+  }
+}
+@media (max-width: 1400px) {
+  .client-principles,
+  .client-approach,
+  .home-about-link,
+  .client-content > .footer,
+  .about-intro,
+  .about-purpose,
+  .about-agents,
+  .about-process,
+  .about-boundaries,
+  .about-faq,
+  .about-closing {
+    max-width: calc(100% - 72px);
+  }
+}
+@media (max-width: 1000px) {
+  .client-header-inner {
+    padding: 0 28px;
+  }
+  .client-hero h1 {
+    font-size: 4.7rem;
+    letter-spacing: -3px;
+  }
+  .client-hero-copy {
+    padding-top: 70px;
+  }
+  .client-approach {
+    padding: 40px 30px;
+  }
+  .client-principles {
+    padding: 25px;
+  }
+  .client-principles,
+  .client-approach,
+  .home-about-link,
+  .client-content > .footer,
+  .about-intro,
+  .about-purpose,
+  .about-agents,
+  .about-process,
+  .about-boundaries,
+  .about-faq,
+  .about-closing {
+    max-width: calc(100% - 40px);
+  }
+  .about-intro {
+    padding: 35px !important;
+    gap: 28px;
+  }
+}
+@media (max-width: 700px) {
+  .client-header-inner {
+    height: 76px;
+    padding: 0 21px;
+  }
+  .client-hero {
+    min-height: max(740px, calc(100svh - 76px));
+    display: block;
+  }
+  .client-hero-copy {
+    padding: 54px 20px 210px;
+  }
+  .client-hero h1 {
+    font-size: 3.9rem;
+    letter-spacing: -2.8px;
+    margin-top: 24px;
+  }
+  .client-hero-copy > p {
+    font-size: 1rem;
+    max-width: 35ch;
+    margin-top: 23px;
+    line-height: 1.85;
+  }
+  .client-hero-actions {
+    margin-top: 25px;
+    gap: 10px;
+  }
+  .client-hero-actions .button {
+    font-size: 0.85rem;
+    min-height: 48px;
+    padding: 13px 19px;
+  }
+  .hero-overline {
+    font-size: 0.64rem;
+    letter-spacing: 1.1px;
+    padding: 8px 12px;
+  }
+  .client-hero-disclosure {
+    font-size: 0.7rem;
+    padding: 7px 11px;
+    max-width: 32ch;
+    line-height: 1.7;
+  }
+  .app-backdrop img {
+    object-position: 52% 78%;
+  }
+  .app-backdrop.workspace-backdrop:after {
+    background: linear-gradient(135deg, #f7fbfeed, #eef7fcbb 70%, #eaf4fb80);
+  }
+  .client-principles,
+  .client-approach,
+  .home-about-link,
+  .client-content > .footer,
+  .about-intro,
+  .about-purpose,
+  .about-agents,
+  .about-process,
+  .about-boundaries,
+  .about-faq,
+  .about-closing {
+    max-width: calc(100% - 28px);
+  }
+  .client-principles {
+    padding: 22px 14px;
+    gap: 16px 9px;
+    border-radius: 12px;
+  }
+  .client-approach {
+    margin-top: 22px;
+    padding: 31px 22px;
+    border-radius: 14px;
+  }
+  .section-heading h2 {
+    font-size: 2.5rem;
+  }
+  .home-about-link {
+    padding: 27px 24px;
+    margin-top: 20px;
+  }
+  .client-content > .footer {
+    padding: 20px 9px 0;
+  }
+  .about-intro {
+    margin-top: 20px;
+    padding: 28px 23px !important;
+  }
+  .about-purpose,
+  .about-agents,
+  .about-process,
+  .about-boundaries,
+  .about-faq,
+  .about-closing {
+    padding: 28px 23px !important;
+    margin-top: 20px;
+  }
+  .about-intro h1 {
+    font-size: 2.6rem;
+  }
+  .report-toolbar {
+    padding: 20px;
+  }
+  .client-content {
+    padding-bottom: 20px;
+  }
+}
+@media (max-width: 400px) {
+  .client-header-inner {
+    padding: 0 16px;
+  }
+  .client-header-actions .button {
+    padding: 10px 12px;
+  }
+  .client-hero-copy {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+  .client-hero h1 {
+    font-size: 3.25rem;
+    letter-spacing: -2px;
+  }
+  .client-hero-copy > p {
+    font-size: 0.94rem;
+  }
+  .client-hero-actions {
+    flex-direction: column;
+  }
+  .client-hero-actions .button {
+    font-size: 0.82rem;
+    width: auto;
+  }
+  .hero-overline {
+    font-size: 0.59rem;
+  }
+  .client-hero {
+    min-height: 740px;
+  }
+  .client-principles {
+    padding: 21px 12px;
+  }
+  .client-approach {
+    padding: 28px 18px;
+  }
+  .section-heading h2 {
+    font-size: 2.2rem;
+  }
+}
+.client-header-actions .button.primary {
+  background: #183f5c;
+  border-color: #183f5c;
+  color: #fff;
+}
+.client-header-actions .button.primary:hover {
+  background: #275b7e;
+  border-color: #275b7e;
+}
+.client-content > .footer {
+  background: #f9fcffed;
+  border: 1px solid #ffffffc7;
+  backdrop-filter: blur(16px);
+  border-radius: 14px;
+  padding: 24px;
+}
+.client-content > .footer p,
+.client-content > .footer .footer-meta {
+  color: #48647a;
+}
+.client-menu-toggle {
+  color: #234d68;
+  background: #fafdffde;
+}
+@media print {
+  html,
+  body {
+    background: white !important;
+  }
+  .app-backdrop {
+    display: none !important;
+  }
+  .report-paper {
+    box-shadow: none;
+  }
+  .report-toolbar {
+    display: none !important;
+  }
+}
