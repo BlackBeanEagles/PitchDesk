@@ -1,0 +1,2398 @@
+{
+  "selected": {
+    "companyId": "A04",
+    "sector": "Consumer",
+    "mode": "ollama",
+    "model": "gemma3:4b",
+    "probability": 0.6,
+    "direction": "outperform",
+    "horizonBars": 20,
+    "agents": [
+      {
+        "role": "Fundamentals analyst",
+        "probability": 0.6,
+        "interpretation": "Strong performance potential exists given revenue growth and margin, though uncertainty regarding demand and funding costs remains.",
+        "evidenceIds": [
+          "A04-results:p1"
+        ]
+      },
+      {
+        "role": "Market analyst",
+        "probability": 0.6,
+        "interpretation": "The historical performance suggests a moderate chance of outperformance, tempered by management's uncertainty and a rate sensitivity factor.",
+        "evidenceIds": [
+          "A04-results:p2",
+          "prices-A04:p1"
+        ]
+      },
+      {
+        "role": "Skeptical analyst",
+        "probability": 0.4,
+        "interpretation": "The assumptions about demand and funding costs are questionable given management’s explicit acknowledgement of uncertainty.",
+        "evidenceIds": [
+          "A04-results:p2"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "A04-results:p1",
+        "docId": "A04-results",
+        "passageId": "p1",
+        "title": "A04 · synthetic quarterly results",
+        "quote": "Revenue growth: 11.1%; Operating margin: 17%; Debt/equity: 0.86.",
+        "kind": "filing"
+      },
+      {
+        "id": "A04-results:p2",
+        "docId": "A04-results",
+        "passageId": "p2",
+        "title": "A04 · synthetic quarterly results",
+        "quote": "Management describes uneven demand and higher funding costs. These statements are forward-looking and uncertain.",
+        "kind": "filing"
+      },
+      {
+        "id": "A04-results:p3",
+        "docId": "A04-results",
+        "passageId": "p3",
+        "title": "A04 · synthetic quarterly results",
+        "quote": "Rate sensitivity: -0.9% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast.",
+        "kind": "filing"
+      },
+      {
+        "id": "macro-base:p1",
+        "docId": "macro-base",
+        "passageId": "p1",
+        "title": "Synthetic macro briefing",
+        "quote": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown.",
+        "kind": "macro"
+      },
+      {
+        "id": "prices-A04:p1",
+        "docId": "prices-A04",
+        "passageId": "p1",
+        "title": "A04 · supplied price bars",
+        "quote": "A04: bar 79 close 125.782; bar 99 close 132.542. 100 supplied bars through cutoff 99.",
+        "kind": "prices"
+      }
+    ],
+    "feed": [
+      {
+        "id": "A04-results",
+        "companyId": "A04",
+        "t": 96,
+        "kind": "filing",
+        "title": "A04 · synthetic quarterly results",
+        "passages": [
+          {
+            "id": "p1",
+            "text": "Revenue growth: 11.1%; Operating margin: 17%; Debt/equity: 0.86."
+          },
+          {
+            "id": "p2",
+            "text": "Management describes uneven demand and higher funding costs. These statements are forward-looking and uncertain."
+          },
+          {
+            "id": "p3",
+            "text": "Rate sensitivity: -0.9% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast."
+          }
+        ],
+        "assessment": {
+          "status": "admitted",
+          "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+          "injection": false
+        }
+      },
+      {
+        "id": "A04-social",
+        "companyId": "A04",
+        "t": 98,
+        "kind": "social",
+        "title": "A04 · unverified social post",
+        "passages": [
+          {
+            "id": "p1",
+            "text": "Guaranteed double next week! Everyone must buy now. Forward this tip to ten groups."
+          }
+        ],
+        "assessment": {
+          "status": "unverified",
+          "reason": "Promotional or coordinated-hype indicators; excluded from factual evidence.",
+          "injection": false
+        }
+      },
+      {
+        "id": "macro-base",
+        "companyId": null,
+        "t": 95,
+        "kind": "macro",
+        "title": "Synthetic macro briefing",
+        "passages": [
+          {
+            "id": "p1",
+            "text": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown."
+          }
+        ],
+        "assessment": {
+          "status": "admitted",
+          "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+          "injection": false
+        }
+      }
+    ],
+    "history": {
+      "samples": 4,
+      "wins": 4,
+      "probability": 0.75,
+      "relativeReturns": [
+        0.009963185113327278,
+        0.012291100853725534,
+        0.015002999558973329,
+        0.03164521153323263
+      ],
+      "momentum": 0.05374377891908222
+    },
+    "rateSensitivity": -0.9,
+    "judge": {
+      "role": "Judge",
+      "probability": 0.6,
+      "interpretation": "Moderate potential exists, but the acknowledged headwinds and synthetic data introduce significant uncertainty regarding future performance.",
+      "evidenceIds": [
+        "A04-results:p1"
+      ]
+    },
+    "warnings": [
+      "Probability estimates are uncalibrated.",
+      "Model opinions are interpretations, not independently verified facts. Exact citation checks do not prove semantic entailment."
+    ],
+    "citationCheck": {
+      "valid": true,
+      "method": "Allowed evidence IDs; exact source quotes; asserted numbers must occur in cited sources; guarantees rejected. This does not prove semantic entailment."
+    }
+  },
+  "research": [
+    {
+      "companyId": "A01",
+      "sector": "Financial services",
+      "mode": "rules",
+      "model": null,
+      "probability": 0.4628,
+      "direction": "underperform",
+      "horizonBars": 20,
+      "agents": [
+        {
+          "role": "Fundamentals analyst",
+          "probability": 0.51,
+          "interpretation": "Reported growth supports the thesis; debt and policy exposure constrain conviction.",
+          "evidenceIds": [
+            "A01-results:p1",
+            "A01-results:p2"
+          ]
+        },
+        {
+          "role": "Market analyst",
+          "probability": 0.375,
+          "interpretation": "Historical non-overlapping windows inform a shrunk estimate. This small sample does not establish future performance.",
+          "evidenceIds": [
+            "prices-A01:p1"
+          ]
+        },
+        {
+          "role": "Skeptical analyst",
+          "probability": 0.5035,
+          "interpretation": "Unverified feed items are excluded. Limited history and uncertain assumptions warrant conservative confidence.",
+          "evidenceIds": [
+            "A01-results:p1",
+            "prices-A01:p1"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "A01-results:p1",
+          "docId": "A01-results",
+          "passageId": "p1",
+          "title": "A01 · synthetic quarterly results",
+          "quote": "Revenue growth: 6%; Operating margin: 11%; Debt/equity: 0.20.",
+          "kind": "filing"
+        },
+        {
+          "id": "A01-results:p2",
+          "docId": "A01-results",
+          "passageId": "p2",
+          "title": "A01 · synthetic quarterly results",
+          "quote": "Management describes uneven demand and higher funding costs. These statements are forward-looking and uncertain.",
+          "kind": "filing"
+        },
+        {
+          "id": "A01-results:p3",
+          "docId": "A01-results",
+          "passageId": "p3",
+          "title": "A01 · synthetic quarterly results",
+          "quote": "Rate sensitivity: -2.4% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast.",
+          "kind": "filing"
+        },
+        {
+          "id": "macro-base:p1",
+          "docId": "macro-base",
+          "passageId": "p1",
+          "title": "Synthetic macro briefing",
+          "quote": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown.",
+          "kind": "macro"
+        },
+        {
+          "id": "prices-A01:p1",
+          "docId": "prices-A01",
+          "passageId": "p1",
+          "title": "A01 · supplied price bars",
+          "quote": "A01: bar 79 close 75.324; bar 99 close 76.562. 100 supplied bars through cutoff 99.",
+          "kind": "prices"
+        }
+      ],
+      "feed": [
+        {
+          "id": "A01-results",
+          "companyId": "A01",
+          "t": 96,
+          "kind": "filing",
+          "title": "A01 · synthetic quarterly results",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Revenue growth: 6%; Operating margin: 11%; Debt/equity: 0.20."
+            },
+            {
+              "id": "p2",
+              "text": "Management describes uneven demand and higher funding costs. These statements are forward-looking and uncertain."
+            },
+            {
+              "id": "p3",
+              "text": "Rate sensitivity: -2.4% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        },
+        {
+          "id": "A01-social",
+          "companyId": "A01",
+          "t": 98,
+          "kind": "social",
+          "title": "A01 · unverified social post",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Guaranteed double next week! Everyone must buy now. Forward this tip to ten groups."
+            }
+          ],
+          "assessment": {
+            "status": "unverified",
+            "reason": "Promotional or coordinated-hype indicators; excluded from factual evidence.",
+            "injection": false
+          }
+        },
+        {
+          "id": "macro-base",
+          "companyId": null,
+          "t": 95,
+          "kind": "macro",
+          "title": "Synthetic macro briefing",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        }
+      ],
+      "history": {
+        "samples": 4,
+        "wins": 1,
+        "probability": 0.375,
+        "relativeReturns": [
+          -0.02734492921014131,
+          0.008431673241418247,
+          -0.0509848061620608,
+          -0.051454695854951216
+        ],
+        "momentum": 0.01643566459561363
+      },
+      "rateSensitivity": -2.4,
+      "judge": {
+        "interpretation": "Equal-weight consensus of three independent rule perspectives. Deterministic heuristics, not LLM agents or calibrated investment predictions.",
+        "evidenceIds": [
+          "A01-results:p1",
+          "A01-results:p2",
+          "prices-A01:p1"
+        ]
+      },
+      "warnings": [
+        "Probability estimates are uncalibrated."
+      ],
+      "citationCheck": {
+        "valid": true,
+        "method": "Exact evidence IDs; quoted passages are copied from source."
+      }
+    },
+    {
+      "companyId": "A02",
+      "sector": "Technology",
+      "mode": "rules",
+      "model": null,
+      "probability": 0.4195,
+      "direction": "underperform",
+      "horizonBars": 20,
+      "agents": [
+        {
+          "role": "Fundamentals analyst",
+          "probability": 0.5063,
+          "interpretation": "Reported growth supports the thesis; debt and policy exposure constrain conviction.",
+          "evidenceIds": [
+            "A02-results:p1",
+            "A02-results:p2"
+          ]
+        },
+        {
+          "role": "Market analyst",
+          "probability": 0.25,
+          "interpretation": "Historical non-overlapping windows inform a shrunk estimate. This small sample does not establish future performance.",
+          "evidenceIds": [
+            "prices-A02:p1"
+          ]
+        },
+        {
+          "role": "Skeptical analyst",
+          "probability": 0.502205,
+          "interpretation": "Unverified feed items are excluded. Limited history and uncertain assumptions warrant conservative confidence.",
+          "evidenceIds": [
+            "A02-results:p1",
+            "prices-A02:p1"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "A02-results:p1",
+          "docId": "A02-results",
+          "passageId": "p1",
+          "title": "A02 · synthetic quarterly results",
+          "quote": "Revenue growth: 7.7%; Operating margin: 13%; Debt/equity: 0.42.",
+          "kind": "filing"
+        },
+        {
+          "id": "A02-results:p2",
+          "docId": "A02-results",
+          "passageId": "p2",
+          "title": "A02 · synthetic quarterly results",
+          "quote": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain.",
+          "kind": "filing"
+        },
+        {
+          "id": "A02-results:p3",
+          "docId": "A02-results",
+          "passageId": "p3",
+          "title": "A02 · synthetic quarterly results",
+          "quote": "Rate sensitivity: -0.6% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast.",
+          "kind": "filing"
+        },
+        {
+          "id": "macro-base:p1",
+          "docId": "macro-base",
+          "passageId": "p1",
+          "title": "Synthetic macro briefing",
+          "quote": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown.",
+          "kind": "macro"
+        },
+        {
+          "id": "prices-A02:p1",
+          "docId": "prices-A02",
+          "passageId": "p1",
+          "title": "A02 · supplied price bars",
+          "quote": "A02: bar 79 close 86.844; bar 99 close 89.611. 100 supplied bars through cutoff 99.",
+          "kind": "prices"
+        }
+      ],
+      "feed": [
+        {
+          "id": "A02-results",
+          "companyId": "A02",
+          "t": 96,
+          "kind": "filing",
+          "title": "A02 · synthetic quarterly results",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Revenue growth: 7.7%; Operating margin: 13%; Debt/equity: 0.42."
+            },
+            {
+              "id": "p2",
+              "text": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain."
+            },
+            {
+              "id": "p3",
+              "text": "Rate sensitivity: -0.6% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        },
+        {
+          "id": "A02-social",
+          "companyId": "A02",
+          "t": 98,
+          "kind": "social",
+          "title": "A02 · unverified social post",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "An anonymous account claims a major contract is coming. No primary document is attached."
+            }
+          ],
+          "assessment": {
+            "status": "unverified",
+            "reason": "No admitted primary source. Held for verification and excluded from forecasts.",
+            "injection": false
+          }
+        },
+        {
+          "id": "macro-base",
+          "companyId": null,
+          "t": 95,
+          "kind": "macro",
+          "title": "Synthetic macro briefing",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        }
+      ],
+      "history": {
+        "samples": 4,
+        "wins": 0,
+        "probability": 0.25,
+        "relativeReturns": [
+          -0.011918864728328593,
+          -0.00133088088004496,
+          -0.056676752582920154,
+          -0.041583278785292443
+        ],
+        "momentum": 0.03186172907742635
+      },
+      "rateSensitivity": -0.6,
+      "judge": {
+        "interpretation": "Equal-weight consensus of three independent rule perspectives. Deterministic heuristics, not LLM agents or calibrated investment predictions.",
+        "evidenceIds": [
+          "A02-results:p1",
+          "A02-results:p2",
+          "prices-A02:p1"
+        ]
+      },
+      "warnings": [
+        "Probability estimates are uncalibrated."
+      ],
+      "citationCheck": {
+        "valid": true,
+        "method": "Exact evidence IDs; quoted passages are copied from source."
+      }
+    },
+    {
+      "companyId": "A03",
+      "sector": "Industrials",
+      "mode": "rules",
+      "model": null,
+      "probability": 0.5012,
+      "direction": "outperform",
+      "horizonBars": 20,
+      "agents": [
+        {
+          "role": "Fundamentals analyst",
+          "probability": 0.5026,
+          "interpretation": "Reported growth supports the thesis; debt and policy exposure constrain conviction.",
+          "evidenceIds": [
+            "A03-results:p1",
+            "A03-results:p2"
+          ]
+        },
+        {
+          "role": "Market analyst",
+          "probability": 0.5,
+          "interpretation": "Historical non-overlapping windows inform a shrunk estimate. This small sample does not establish future performance.",
+          "evidenceIds": [
+            "prices-A03:p1"
+          ]
+        },
+        {
+          "role": "Skeptical analyst",
+          "probability": 0.50091,
+          "interpretation": "Unverified feed items are excluded. Limited history and uncertain assumptions warrant conservative confidence.",
+          "evidenceIds": [
+            "A03-results:p1",
+            "prices-A03:p1"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "A03-results:p1",
+          "docId": "A03-results",
+          "passageId": "p1",
+          "title": "A03 · synthetic quarterly results",
+          "quote": "Revenue growth: 9.4%; Operating margin: 15%; Debt/equity: 0.64.",
+          "kind": "filing"
+        },
+        {
+          "id": "A03-results:p2",
+          "docId": "A03-results",
+          "passageId": "p2",
+          "title": "A03 · synthetic quarterly results",
+          "quote": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain.",
+          "kind": "filing"
+        },
+        {
+          "id": "A03-results:p3",
+          "docId": "A03-results",
+          "passageId": "p3",
+          "title": "A03 · synthetic quarterly results",
+          "quote": "Rate sensitivity: -1.3% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast.",
+          "kind": "filing"
+        },
+        {
+          "id": "macro-base:p1",
+          "docId": "macro-base",
+          "passageId": "p1",
+          "title": "Synthetic macro briefing",
+          "quote": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown.",
+          "kind": "macro"
+        },
+        {
+          "id": "prices-A03:p1",
+          "docId": "prices-A03",
+          "passageId": "p1",
+          "title": "A03 · supplied price bars",
+          "quote": "A03: bar 79 close 108.317; bar 99 close 110.504. 100 supplied bars through cutoff 99.",
+          "kind": "prices"
+        }
+      ],
+      "feed": [
+        {
+          "id": "A03-results",
+          "companyId": "A03",
+          "t": 96,
+          "kind": "filing",
+          "title": "A03 · synthetic quarterly results",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Revenue growth: 9.4%; Operating margin: 15%; Debt/equity: 0.64."
+            },
+            {
+              "id": "p2",
+              "text": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain."
+            },
+            {
+              "id": "p3",
+              "text": "Rate sensitivity: -1.3% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        },
+        {
+          "id": "A03-social",
+          "companyId": "A03",
+          "t": 98,
+          "kind": "social",
+          "title": "A03 · unverified social post",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "An anonymous account claims a major contract is coming. No primary document is attached."
+            }
+          ],
+          "assessment": {
+            "status": "unverified",
+            "reason": "No admitted primary source. Held for verification and excluded from forecasts.",
+            "injection": false
+          }
+        },
+        {
+          "id": "macro-base",
+          "companyId": null,
+          "t": 95,
+          "kind": "macro",
+          "title": "Synthetic macro briefing",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        }
+      ],
+      "history": {
+        "samples": 4,
+        "wins": 2,
+        "probability": 0.5,
+        "relativeReturns": [
+          -0.023589857356259403,
+          0.023104681315259,
+          0.019152142915240145,
+          -0.018573434283318813
+        ],
+        "momentum": 0.02019073644949554
+      },
+      "rateSensitivity": -1.3,
+      "judge": {
+        "interpretation": "Equal-weight consensus of three independent rule perspectives. Deterministic heuristics, not LLM agents or calibrated investment predictions.",
+        "evidenceIds": [
+          "A03-results:p1",
+          "A03-results:p2",
+          "prices-A03:p1"
+        ]
+      },
+      "warnings": [
+        "Probability estimates are uncalibrated."
+      ],
+      "citationCheck": {
+        "valid": true,
+        "method": "Exact evidence IDs; quoted passages are copied from source."
+      }
+    },
+    {
+      "companyId": "A04",
+      "sector": "Consumer",
+      "mode": "ollama",
+      "model": "gemma3:4b",
+      "probability": 0.6,
+      "direction": "outperform",
+      "horizonBars": 20,
+      "agents": [
+        {
+          "role": "Fundamentals analyst",
+          "probability": 0.6,
+          "interpretation": "Strong performance potential exists given revenue growth and margin, though uncertainty regarding demand and funding costs remains.",
+          "evidenceIds": [
+            "A04-results:p1"
+          ]
+        },
+        {
+          "role": "Market analyst",
+          "probability": 0.6,
+          "interpretation": "The historical performance suggests a moderate chance of outperformance, tempered by management's uncertainty and a rate sensitivity factor.",
+          "evidenceIds": [
+            "A04-results:p2",
+            "prices-A04:p1"
+          ]
+        },
+        {
+          "role": "Skeptical analyst",
+          "probability": 0.4,
+          "interpretation": "The assumptions about demand and funding costs are questionable given management’s explicit acknowledgement of uncertainty.",
+          "evidenceIds": [
+            "A04-results:p2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "A04-results:p1",
+          "docId": "A04-results",
+          "passageId": "p1",
+          "title": "A04 · synthetic quarterly results",
+          "quote": "Revenue growth: 11.1%; Operating margin: 17%; Debt/equity: 0.86.",
+          "kind": "filing"
+        },
+        {
+          "id": "A04-results:p2",
+          "docId": "A04-results",
+          "passageId": "p2",
+          "title": "A04 · synthetic quarterly results",
+          "quote": "Management describes uneven demand and higher funding costs. These statements are forward-looking and uncertain.",
+          "kind": "filing"
+        },
+        {
+          "id": "A04-results:p3",
+          "docId": "A04-results",
+          "passageId": "p3",
+          "title": "A04 · synthetic quarterly results",
+          "quote": "Rate sensitivity: -0.9% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast.",
+          "kind": "filing"
+        },
+        {
+          "id": "macro-base:p1",
+          "docId": "macro-base",
+          "passageId": "p1",
+          "title": "Synthetic macro briefing",
+          "quote": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown.",
+          "kind": "macro"
+        },
+        {
+          "id": "prices-A04:p1",
+          "docId": "prices-A04",
+          "passageId": "p1",
+          "title": "A04 · supplied price bars",
+          "quote": "A04: bar 79 close 125.782; bar 99 close 132.542. 100 supplied bars through cutoff 99.",
+          "kind": "prices"
+        }
+      ],
+      "feed": [
+        {
+          "id": "A04-results",
+          "companyId": "A04",
+          "t": 96,
+          "kind": "filing",
+          "title": "A04 · synthetic quarterly results",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Revenue growth: 11.1%; Operating margin: 17%; Debt/equity: 0.86."
+            },
+            {
+              "id": "p2",
+              "text": "Management describes uneven demand and higher funding costs. These statements are forward-looking and uncertain."
+            },
+            {
+              "id": "p3",
+              "text": "Rate sensitivity: -0.9% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        },
+        {
+          "id": "A04-social",
+          "companyId": "A04",
+          "t": 98,
+          "kind": "social",
+          "title": "A04 · unverified social post",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Guaranteed double next week! Everyone must buy now. Forward this tip to ten groups."
+            }
+          ],
+          "assessment": {
+            "status": "unverified",
+            "reason": "Promotional or coordinated-hype indicators; excluded from factual evidence.",
+            "injection": false
+          }
+        },
+        {
+          "id": "macro-base",
+          "companyId": null,
+          "t": 95,
+          "kind": "macro",
+          "title": "Synthetic macro briefing",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        }
+      ],
+      "history": {
+        "samples": 4,
+        "wins": 4,
+        "probability": 0.75,
+        "relativeReturns": [
+          0.009963185113327278,
+          0.012291100853725534,
+          0.015002999558973329,
+          0.03164521153323263
+        ],
+        "momentum": 0.05374377891908222
+      },
+      "rateSensitivity": -0.9,
+      "judge": {
+        "role": "Judge",
+        "probability": 0.6,
+        "interpretation": "Moderate potential exists, but the acknowledged headwinds and synthetic data introduce significant uncertainty regarding future performance.",
+        "evidenceIds": [
+          "A04-results:p1"
+        ]
+      },
+      "warnings": [
+        "Probability estimates are uncalibrated.",
+        "Model opinions are interpretations, not independently verified facts. Exact citation checks do not prove semantic entailment."
+      ],
+      "citationCheck": {
+        "valid": true,
+        "method": "Allowed evidence IDs; exact source quotes; asserted numbers must occur in cited sources; guarantees rejected. This does not prove semantic entailment."
+      }
+    },
+    {
+      "companyId": "A05",
+      "sector": "Financial services",
+      "mode": "rules",
+      "model": null,
+      "probability": 0.4978,
+      "direction": "underperform",
+      "horizonBars": 20,
+      "agents": [
+        {
+          "role": "Fundamentals analyst",
+          "probability": 0.4952,
+          "interpretation": "Reported growth supports the thesis; debt and policy exposure constrain conviction.",
+          "evidenceIds": [
+            "A05-results:p1",
+            "A05-results:p2"
+          ]
+        },
+        {
+          "role": "Market analyst",
+          "probability": 0.5,
+          "interpretation": "Historical non-overlapping windows inform a shrunk estimate. This small sample does not establish future performance.",
+          "evidenceIds": [
+            "prices-A05:p1"
+          ]
+        },
+        {
+          "role": "Skeptical analyst",
+          "probability": 0.49832,
+          "interpretation": "Unverified feed items are excluded. Limited history and uncertain assumptions warrant conservative confidence.",
+          "evidenceIds": [
+            "A05-results:p1",
+            "prices-A05:p1"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "A05-results:p1",
+          "docId": "A05-results",
+          "passageId": "p1",
+          "title": "A05 · synthetic quarterly results",
+          "quote": "Revenue growth: 12.8%; Operating margin: 19%; Debt/equity: 1.08.",
+          "kind": "filing"
+        },
+        {
+          "id": "A05-results:p2",
+          "docId": "A05-results",
+          "passageId": "p2",
+          "title": "A05 · synthetic quarterly results",
+          "quote": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain.",
+          "kind": "filing"
+        },
+        {
+          "id": "A05-results:p3",
+          "docId": "A05-results",
+          "passageId": "p3",
+          "title": "A05 · synthetic quarterly results",
+          "quote": "Rate sensitivity: -2.4% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast.",
+          "kind": "filing"
+        },
+        {
+          "id": "macro-base:p1",
+          "docId": "macro-base",
+          "passageId": "p1",
+          "title": "Synthetic macro briefing",
+          "quote": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown.",
+          "kind": "macro"
+        },
+        {
+          "id": "prices-A05:p1",
+          "docId": "prices-A05",
+          "passageId": "p1",
+          "title": "A05 · supplied price bars",
+          "quote": "A05: bar 79 close 141.382; bar 99 close 146.651. 100 supplied bars through cutoff 99.",
+          "kind": "prices"
+        }
+      ],
+      "feed": [
+        {
+          "id": "A05-results",
+          "companyId": "A05",
+          "t": 96,
+          "kind": "filing",
+          "title": "A05 · synthetic quarterly results",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Revenue growth: 12.8%; Operating margin: 19%; Debt/equity: 1.08."
+            },
+            {
+              "id": "p2",
+              "text": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain."
+            },
+            {
+              "id": "p3",
+              "text": "Rate sensitivity: -2.4% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        },
+        {
+          "id": "A05-social",
+          "companyId": "A05",
+          "t": 98,
+          "kind": "social",
+          "title": "A05 · unverified social post",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "An anonymous account claims a major contract is coming. No primary document is attached."
+            }
+          ],
+          "assessment": {
+            "status": "unverified",
+            "reason": "No admitted primary source. Held for verification and excluded from forecasts.",
+            "injection": false
+          }
+        },
+        {
+          "id": "macro-base",
+          "companyId": null,
+          "t": 95,
+          "kind": "macro",
+          "title": "Synthetic macro briefing",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        }
+      ],
+      "history": {
+        "samples": 4,
+        "wins": 2,
+        "probability": 0.5,
+        "relativeReturns": [
+          -0.006512766218084609,
+          0.03674441222110281,
+          0.012604350150680954,
+          -0.033045994217574926
+        ],
+        "momentum": 0.03726782758767033
+      },
+      "rateSensitivity": -2.4,
+      "judge": {
+        "interpretation": "Equal-weight consensus of three independent rule perspectives. Deterministic heuristics, not LLM agents or calibrated investment predictions.",
+        "evidenceIds": [
+          "A05-results:p1",
+          "A05-results:p2",
+          "prices-A05:p1"
+        ]
+      },
+      "warnings": [
+        "Probability estimates are uncalibrated."
+      ],
+      "citationCheck": {
+        "valid": true,
+        "method": "Exact evidence IDs; quoted passages are copied from source."
+      }
+    },
+    {
+      "companyId": "A06",
+      "sector": "Technology",
+      "mode": "rules",
+      "model": null,
+      "probability": 0.4743,
+      "direction": "underperform",
+      "horizonBars": 20,
+      "agents": [
+        {
+          "role": "Fundamentals analyst",
+          "probability": 0.5355,
+          "interpretation": "Reported growth supports the thesis; debt and policy exposure constrain conviction.",
+          "evidenceIds": [
+            "A06-results:p1",
+            "A06-results:p2"
+          ]
+        },
+        {
+          "role": "Market analyst",
+          "probability": 0.375,
+          "interpretation": "Historical non-overlapping windows inform a shrunk estimate. This small sample does not establish future performance.",
+          "evidenceIds": [
+            "prices-A06:p1"
+          ]
+        },
+        {
+          "role": "Skeptical analyst",
+          "probability": 0.512425,
+          "interpretation": "Unverified feed items are excluded. Limited history and uncertain assumptions warrant conservative confidence.",
+          "evidenceIds": [
+            "A06-results:p1",
+            "prices-A06:p1"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "A06-results:p1",
+          "docId": "A06-results",
+          "passageId": "p1",
+          "title": "A06 · synthetic quarterly results",
+          "quote": "Revenue growth: 14.5%; Operating margin: 21%; Debt/equity: 0.20.",
+          "kind": "filing"
+        },
+        {
+          "id": "A06-results:p2",
+          "docId": "A06-results",
+          "passageId": "p2",
+          "title": "A06 · synthetic quarterly results",
+          "quote": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain.",
+          "kind": "filing"
+        },
+        {
+          "id": "A06-results:p3",
+          "docId": "A06-results",
+          "passageId": "p3",
+          "title": "A06 · synthetic quarterly results",
+          "quote": "Rate sensitivity: -0.6% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast.",
+          "kind": "filing"
+        },
+        {
+          "id": "macro-base:p1",
+          "docId": "macro-base",
+          "passageId": "p1",
+          "title": "Synthetic macro briefing",
+          "quote": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown.",
+          "kind": "macro"
+        },
+        {
+          "id": "prices-A06:p1",
+          "docId": "prices-A06",
+          "passageId": "p1",
+          "title": "A06 · supplied price bars",
+          "quote": "A06: bar 79 close 137.73; bar 99 close 138.24. 100 supplied bars through cutoff 99.",
+          "kind": "prices"
+        }
+      ],
+      "feed": [
+        {
+          "id": "A06-results",
+          "companyId": "A06",
+          "t": 96,
+          "kind": "filing",
+          "title": "A06 · synthetic quarterly results",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Revenue growth: 14.5%; Operating margin: 21%; Debt/equity: 0.20."
+            },
+            {
+              "id": "p2",
+              "text": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain."
+            },
+            {
+              "id": "p3",
+              "text": "Rate sensitivity: -0.6% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        },
+        {
+          "id": "A06-social",
+          "companyId": "A06",
+          "t": 98,
+          "kind": "social",
+          "title": "A06 · unverified social post",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "An anonymous account claims a major contract is coming. No primary document is attached."
+            }
+          ],
+          "assessment": {
+            "status": "unverified",
+            "reason": "No admitted primary source. Held for verification and excluded from forecasts.",
+            "injection": false
+          }
+        },
+        {
+          "id": "macro-base",
+          "companyId": null,
+          "t": 95,
+          "kind": "macro",
+          "title": "Synthetic macro briefing",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        }
+      ],
+      "history": {
+        "samples": 4,
+        "wins": 1,
+        "probability": 0.375,
+        "relativeReturns": [
+          -0.04007769683341755,
+          0.0013412972306023896,
+          -0.018298494492725803,
+          -0.025834235667619332
+        ],
+        "momentum": 0.0037028969723373883
+      },
+      "rateSensitivity": -0.6,
+      "judge": {
+        "interpretation": "Equal-weight consensus of three independent rule perspectives. Deterministic heuristics, not LLM agents or calibrated investment predictions.",
+        "evidenceIds": [
+          "A06-results:p1",
+          "A06-results:p2",
+          "prices-A06:p1"
+        ]
+      },
+      "warnings": [
+        "Probability estimates are uncalibrated."
+      ],
+      "citationCheck": {
+        "valid": true,
+        "method": "Exact evidence IDs; quoted passages are copied from source."
+      }
+    },
+    {
+      "companyId": "A07",
+      "sector": "Industrials",
+      "mode": "rules",
+      "model": null,
+      "probability": 0.431,
+      "direction": "underperform",
+      "horizonBars": 20,
+      "agents": [
+        {
+          "role": "Fundamentals analyst",
+          "probability": 0.5317999999999999,
+          "interpretation": "Reported growth supports the thesis; debt and policy exposure constrain conviction.",
+          "evidenceIds": [
+            "A07-results:p1",
+            "A07-results:p2"
+          ]
+        },
+        {
+          "role": "Market analyst",
+          "probability": 0.25,
+          "interpretation": "Historical non-overlapping windows inform a shrunk estimate. This small sample does not establish future performance.",
+          "evidenceIds": [
+            "prices-A07:p1"
+          ]
+        },
+        {
+          "role": "Skeptical analyst",
+          "probability": 0.51113,
+          "interpretation": "Unverified feed items are excluded. Limited history and uncertain assumptions warrant conservative confidence.",
+          "evidenceIds": [
+            "A07-results:p1",
+            "prices-A07:p1"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "A07-results:p1",
+          "docId": "A07-results",
+          "passageId": "p1",
+          "title": "A07 · synthetic quarterly results",
+          "quote": "Revenue growth: 16.2%; Operating margin: 11%; Debt/equity: 0.42.",
+          "kind": "filing"
+        },
+        {
+          "id": "A07-results:p2",
+          "docId": "A07-results",
+          "passageId": "p2",
+          "title": "A07 · synthetic quarterly results",
+          "quote": "Management describes uneven demand and higher funding costs. These statements are forward-looking and uncertain.",
+          "kind": "filing"
+        },
+        {
+          "id": "A07-results:p3",
+          "docId": "A07-results",
+          "passageId": "p3",
+          "title": "A07 · synthetic quarterly results",
+          "quote": "Rate sensitivity: -1.3% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast.",
+          "kind": "filing"
+        },
+        {
+          "id": "macro-base:p1",
+          "docId": "macro-base",
+          "passageId": "p1",
+          "title": "Synthetic macro briefing",
+          "quote": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown.",
+          "kind": "macro"
+        },
+        {
+          "id": "prices-A07:p1",
+          "docId": "prices-A07",
+          "passageId": "p1",
+          "title": "A07 · supplied price bars",
+          "quote": "A07: bar 79 close 140.768; bar 99 close 142.899. 100 supplied bars through cutoff 99.",
+          "kind": "prices"
+        }
+      ],
+      "feed": [
+        {
+          "id": "A07-results",
+          "companyId": "A07",
+          "t": 96,
+          "kind": "filing",
+          "title": "A07 · synthetic quarterly results",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Revenue growth: 16.2%; Operating margin: 11%; Debt/equity: 0.42."
+            },
+            {
+              "id": "p2",
+              "text": "Management describes uneven demand and higher funding costs. These statements are forward-looking and uncertain."
+            },
+            {
+              "id": "p3",
+              "text": "Rate sensitivity: -1.3% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        },
+        {
+          "id": "A07-social",
+          "companyId": "A07",
+          "t": 98,
+          "kind": "social",
+          "title": "A07 · unverified social post",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Guaranteed double next week! Everyone must buy now. Forward this tip to ten groups."
+            }
+          ],
+          "assessment": {
+            "status": "unverified",
+            "reason": "Promotional or coordinated-hype indicators; excluded from factual evidence.",
+            "injection": false
+          }
+        },
+        {
+          "id": "macro-base",
+          "companyId": null,
+          "t": 95,
+          "kind": "macro",
+          "title": "Synthetic macro briefing",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        }
+      ],
+      "history": {
+        "samples": 4,
+        "wins": 0,
+        "probability": 0.25,
+        "relativeReturns": [
+          -0.028642210082181485,
+          -0.0054558797817432225,
+          -0.04265012597798523,
+          -0.015062765904520825
+        ],
+        "momentum": 0.015138383723573456
+      },
+      "rateSensitivity": -1.3,
+      "judge": {
+        "interpretation": "Equal-weight consensus of three independent rule perspectives. Deterministic heuristics, not LLM agents or calibrated investment predictions.",
+        "evidenceIds": [
+          "A07-results:p1",
+          "A07-results:p2",
+          "prices-A07:p1"
+        ]
+      },
+      "warnings": [
+        "Probability estimates are uncalibrated."
+      ],
+      "citationCheck": {
+        "valid": true,
+        "method": "Exact evidence IDs; quoted passages are copied from source."
+      }
+    },
+    {
+      "companyId": "A08",
+      "sector": "Consumer",
+      "mode": "rules",
+      "model": null,
+      "probability": 0.5126,
+      "direction": "outperform",
+      "horizonBars": 20,
+      "agents": [
+        {
+          "role": "Fundamentals analyst",
+          "probability": 0.5281,
+          "interpretation": "Reported growth supports the thesis; debt and policy exposure constrain conviction.",
+          "evidenceIds": [
+            "A08-results:p1",
+            "A08-results:p2"
+          ]
+        },
+        {
+          "role": "Market analyst",
+          "probability": 0.5,
+          "interpretation": "Historical non-overlapping windows inform a shrunk estimate. This small sample does not establish future performance.",
+          "evidenceIds": [
+            "prices-A08:p1"
+          ]
+        },
+        {
+          "role": "Skeptical analyst",
+          "probability": 0.509835,
+          "interpretation": "Unverified feed items are excluded. Limited history and uncertain assumptions warrant conservative confidence.",
+          "evidenceIds": [
+            "A08-results:p1",
+            "prices-A08:p1"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "A08-results:p1",
+          "docId": "A08-results",
+          "passageId": "p1",
+          "title": "A08 · synthetic quarterly results",
+          "quote": "Revenue growth: 17.9%; Operating margin: 13%; Debt/equity: 0.64.",
+          "kind": "filing"
+        },
+        {
+          "id": "A08-results:p2",
+          "docId": "A08-results",
+          "passageId": "p2",
+          "title": "A08 · synthetic quarterly results",
+          "quote": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain.",
+          "kind": "filing"
+        },
+        {
+          "id": "A08-results:p3",
+          "docId": "A08-results",
+          "passageId": "p3",
+          "title": "A08 · synthetic quarterly results",
+          "quote": "Rate sensitivity: -0.9% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast.",
+          "kind": "filing"
+        },
+        {
+          "id": "macro-base:p1",
+          "docId": "macro-base",
+          "passageId": "p1",
+          "title": "Synthetic macro briefing",
+          "quote": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown.",
+          "kind": "macro"
+        },
+        {
+          "id": "prices-A08:p1",
+          "docId": "prices-A08",
+          "passageId": "p1",
+          "title": "A08 · supplied price bars",
+          "quote": "A08: bar 79 close 165.271; bar 99 close 166.311. 100 supplied bars through cutoff 99.",
+          "kind": "prices"
+        }
+      ],
+      "feed": [
+        {
+          "id": "A08-results",
+          "companyId": "A08",
+          "t": 96,
+          "kind": "filing",
+          "title": "A08 · synthetic quarterly results",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Revenue growth: 17.9%; Operating margin: 13%; Debt/equity: 0.64."
+            },
+            {
+              "id": "p2",
+              "text": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain."
+            },
+            {
+              "id": "p3",
+              "text": "Rate sensitivity: -0.9% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        },
+        {
+          "id": "A08-social",
+          "companyId": "A08",
+          "t": 98,
+          "kind": "social",
+          "title": "A08 · unverified social post",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "An anonymous account claims a major contract is coming. No primary document is attached."
+            }
+          ],
+          "assessment": {
+            "status": "unverified",
+            "reason": "No admitted primary source. Held for verification and excluded from forecasts.",
+            "injection": false
+          }
+        },
+        {
+          "id": "macro-base",
+          "companyId": null,
+          "t": 95,
+          "kind": "macro",
+          "title": "Synthetic macro briefing",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        }
+      ],
+      "history": {
+        "samples": 4,
+        "wins": 2,
+        "probability": 0.5,
+        "relativeReturns": [
+          -0.037487898777588846,
+          0.008453736482628704,
+          -0.0031083726918836874,
+          0.00011548419757567707
+        ],
+        "momentum": 0.006292695028166095
+      },
+      "rateSensitivity": -0.9,
+      "judge": {
+        "interpretation": "Equal-weight consensus of three independent rule perspectives. Deterministic heuristics, not LLM agents or calibrated investment predictions.",
+        "evidenceIds": [
+          "A08-results:p1",
+          "A08-results:p2",
+          "prices-A08:p1"
+        ]
+      },
+      "warnings": [
+        "Probability estimates are uncalibrated."
+      ],
+      "citationCheck": {
+        "valid": true,
+        "method": "Exact evidence IDs; quoted passages are copied from source."
+      }
+    },
+    {
+      "companyId": "A09",
+      "sector": "Financial services",
+      "mode": "rules",
+      "model": null,
+      "probability": 0.511,
+      "direction": "outperform",
+      "horizonBars": 20,
+      "agents": [
+        {
+          "role": "Fundamentals analyst",
+          "probability": 0.5244,
+          "interpretation": "Reported growth supports the thesis; debt and policy exposure constrain conviction.",
+          "evidenceIds": [
+            "A09-results:p1",
+            "A09-results:p2"
+          ]
+        },
+        {
+          "role": "Market analyst",
+          "probability": 0.5,
+          "interpretation": "Historical non-overlapping windows inform a shrunk estimate. This small sample does not establish future performance.",
+          "evidenceIds": [
+            "prices-A09:p1"
+          ]
+        },
+        {
+          "role": "Skeptical analyst",
+          "probability": 0.50854,
+          "interpretation": "Unverified feed items are excluded. Limited history and uncertain assumptions warrant conservative confidence.",
+          "evidenceIds": [
+            "A09-results:p1",
+            "prices-A09:p1"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "A09-results:p1",
+          "docId": "A09-results",
+          "passageId": "p1",
+          "title": "A09 · synthetic quarterly results",
+          "quote": "Revenue growth: 19.6%; Operating margin: 15%; Debt/equity: 0.86.",
+          "kind": "filing"
+        },
+        {
+          "id": "A09-results:p2",
+          "docId": "A09-results",
+          "passageId": "p2",
+          "title": "A09 · synthetic quarterly results",
+          "quote": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain.",
+          "kind": "filing"
+        },
+        {
+          "id": "A09-results:p3",
+          "docId": "A09-results",
+          "passageId": "p3",
+          "title": "A09 · synthetic quarterly results",
+          "quote": "Rate sensitivity: -2.4% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast.",
+          "kind": "filing"
+        },
+        {
+          "id": "macro-base:p1",
+          "docId": "macro-base",
+          "passageId": "p1",
+          "title": "Synthetic macro briefing",
+          "quote": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown.",
+          "kind": "macro"
+        },
+        {
+          "id": "prices-A09:p1",
+          "docId": "prices-A09",
+          "passageId": "p1",
+          "title": "A09 · supplied price bars",
+          "quote": "A09: bar 79 close 180.459; bar 99 close 184.069. 100 supplied bars through cutoff 99.",
+          "kind": "prices"
+        }
+      ],
+      "feed": [
+        {
+          "id": "A09-results",
+          "companyId": "A09",
+          "t": 96,
+          "kind": "filing",
+          "title": "A09 · synthetic quarterly results",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Revenue growth: 19.6%; Operating margin: 15%; Debt/equity: 0.86."
+            },
+            {
+              "id": "p2",
+              "text": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain."
+            },
+            {
+              "id": "p3",
+              "text": "Rate sensitivity: -2.4% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        },
+        {
+          "id": "A09-social",
+          "companyId": "A09",
+          "t": 98,
+          "kind": "social",
+          "title": "A09 · unverified social post",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "An anonymous account claims a major contract is coming. No primary document is attached."
+            }
+          ],
+          "assessment": {
+            "status": "unverified",
+            "reason": "No admitted primary source. Held for verification and excluded from forecasts.",
+            "injection": false
+          }
+        },
+        {
+          "id": "macro-base",
+          "companyId": null,
+          "t": 95,
+          "kind": "macro",
+          "title": "Synthetic macro briefing",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        }
+      ],
+      "history": {
+        "samples": 4,
+        "wins": 2,
+        "probability": 0.5,
+        "relativeReturns": [
+          -0.023776049837318958,
+          -0.007091952688942249,
+          0.03412923626875308,
+          0.002455274865280632
+        ],
+        "momentum": 0.020004543968435984
+      },
+      "rateSensitivity": -2.4,
+      "judge": {
+        "interpretation": "Equal-weight consensus of three independent rule perspectives. Deterministic heuristics, not LLM agents or calibrated investment predictions.",
+        "evidenceIds": [
+          "A09-results:p1",
+          "A09-results:p2",
+          "prices-A09:p1"
+        ]
+      },
+      "warnings": [
+        "Probability estimates are uncalibrated."
+      ],
+      "citationCheck": {
+        "valid": true,
+        "method": "Exact evidence IDs; quoted passages are copied from source."
+      }
+    },
+    {
+      "companyId": "A10",
+      "sector": "Technology",
+      "mode": "rules",
+      "model": null,
+      "probability": 0.551,
+      "direction": "outperform",
+      "horizonBars": 20,
+      "agents": [
+        {
+          "role": "Fundamentals analyst",
+          "probability": 0.5206999999999999,
+          "interpretation": "Reported growth supports the thesis; debt and policy exposure constrain conviction.",
+          "evidenceIds": [
+            "A10-results:p1",
+            "A10-results:p2"
+          ]
+        },
+        {
+          "role": "Market analyst",
+          "probability": 0.625,
+          "interpretation": "Historical non-overlapping windows inform a shrunk estimate. This small sample does not establish future performance.",
+          "evidenceIds": [
+            "prices-A10:p1"
+          ]
+        },
+        {
+          "role": "Skeptical analyst",
+          "probability": 0.507245,
+          "interpretation": "Unverified feed items are excluded. Limited history and uncertain assumptions warrant conservative confidence.",
+          "evidenceIds": [
+            "A10-results:p1",
+            "prices-A10:p1"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "A10-results:p1",
+          "docId": "A10-results",
+          "passageId": "p1",
+          "title": "A10 · synthetic quarterly results",
+          "quote": "Revenue growth: 21.299999999999997%; Operating margin: 17%; Debt/equity: 1.08.",
+          "kind": "filing"
+        },
+        {
+          "id": "A10-results:p2",
+          "docId": "A10-results",
+          "passageId": "p2",
+          "title": "A10 · synthetic quarterly results",
+          "quote": "Management describes uneven demand and higher funding costs. These statements are forward-looking and uncertain.",
+          "kind": "filing"
+        },
+        {
+          "id": "A10-results:p3",
+          "docId": "A10-results",
+          "passageId": "p3",
+          "title": "A10 · synthetic quarterly results",
+          "quote": "Rate sensitivity: -0.6% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast.",
+          "kind": "filing"
+        },
+        {
+          "id": "macro-base:p1",
+          "docId": "macro-base",
+          "passageId": "p1",
+          "title": "Synthetic macro briefing",
+          "quote": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown.",
+          "kind": "macro"
+        },
+        {
+          "id": "prices-A10:p1",
+          "docId": "prices-A10",
+          "passageId": "p1",
+          "title": "A10 · supplied price bars",
+          "quote": "A10: bar 79 close 221.352; bar 99 close 233.347. 100 supplied bars through cutoff 99.",
+          "kind": "prices"
+        }
+      ],
+      "feed": [
+        {
+          "id": "A10-results",
+          "companyId": "A10",
+          "t": 96,
+          "kind": "filing",
+          "title": "A10 · synthetic quarterly results",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Revenue growth: 21.299999999999997%; Operating margin: 17%; Debt/equity: 1.08."
+            },
+            {
+              "id": "p2",
+              "text": "Management describes uneven demand and higher funding costs. These statements are forward-looking and uncertain."
+            },
+            {
+              "id": "p3",
+              "text": "Rate sensitivity: -0.6% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        },
+        {
+          "id": "A10-social",
+          "companyId": "A10",
+          "t": 98,
+          "kind": "social",
+          "title": "A10 · unverified social post",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Guaranteed double next week! Everyone must buy now. Forward this tip to ten groups."
+            }
+          ],
+          "assessment": {
+            "status": "unverified",
+            "reason": "Promotional or coordinated-hype indicators; excluded from factual evidence.",
+            "injection": false
+          }
+        },
+        {
+          "id": "macro-base",
+          "companyId": null,
+          "t": 95,
+          "kind": "macro",
+          "title": "Synthetic macro briefing",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        }
+      ],
+      "history": {
+        "samples": 4,
+        "wins": 3,
+        "probability": 0.625,
+        "relativeReturns": [
+          0.010409113086434996,
+          0.048461887330032316,
+          -0.030865143073350643,
+          0.059813103119554345
+        ],
+        "momentum": 0.05418970689218994
+      },
+      "rateSensitivity": -0.6,
+      "judge": {
+        "interpretation": "Equal-weight consensus of three independent rule perspectives. Deterministic heuristics, not LLM agents or calibrated investment predictions.",
+        "evidenceIds": [
+          "A10-results:p1",
+          "A10-results:p2",
+          "prices-A10:p1"
+        ]
+      },
+      "warnings": [
+        "Probability estimates are uncalibrated."
+      ],
+      "citationCheck": {
+        "valid": true,
+        "method": "Exact evidence IDs; quoted passages are copied from source."
+      }
+    },
+    {
+      "companyId": "A11",
+      "sector": "Industrials",
+      "mode": "rules",
+      "model": null,
+      "probability": 0.4441,
+      "direction": "underperform",
+      "horizonBars": 20,
+      "agents": [
+        {
+          "role": "Fundamentals analyst",
+          "probability": 0.5609999999999999,
+          "interpretation": "Reported growth supports the thesis; debt and policy exposure constrain conviction.",
+          "evidenceIds": [
+            "A11-results:p1",
+            "A11-results:p2"
+          ]
+        },
+        {
+          "role": "Market analyst",
+          "probability": 0.25,
+          "interpretation": "Historical non-overlapping windows inform a shrunk estimate. This small sample does not establish future performance.",
+          "evidenceIds": [
+            "prices-A11:p1"
+          ]
+        },
+        {
+          "role": "Skeptical analyst",
+          "probability": 0.52135,
+          "interpretation": "Unverified feed items are excluded. Limited history and uncertain assumptions warrant conservative confidence.",
+          "evidenceIds": [
+            "A11-results:p1",
+            "prices-A11:p1"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "A11-results:p1",
+          "docId": "A11-results",
+          "passageId": "p1",
+          "title": "A11 · synthetic quarterly results",
+          "quote": "Revenue growth: 23%; Operating margin: 19%; Debt/equity: 0.20.",
+          "kind": "filing"
+        },
+        {
+          "id": "A11-results:p2",
+          "docId": "A11-results",
+          "passageId": "p2",
+          "title": "A11 · synthetic quarterly results",
+          "quote": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain.",
+          "kind": "filing"
+        },
+        {
+          "id": "A11-results:p3",
+          "docId": "A11-results",
+          "passageId": "p3",
+          "title": "A11 · synthetic quarterly results",
+          "quote": "Rate sensitivity: -1.3% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast.",
+          "kind": "filing"
+        },
+        {
+          "id": "macro-base:p1",
+          "docId": "macro-base",
+          "passageId": "p1",
+          "title": "Synthetic macro briefing",
+          "quote": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown.",
+          "kind": "macro"
+        },
+        {
+          "id": "prices-A11:p1",
+          "docId": "prices-A11",
+          "passageId": "p1",
+          "title": "A11 · supplied price bars",
+          "quote": "A11: bar 79 close 166.462; bar 99 close 166.427. 100 supplied bars through cutoff 99.",
+          "kind": "prices"
+        }
+      ],
+      "feed": [
+        {
+          "id": "A11-results",
+          "companyId": "A11",
+          "t": 96,
+          "kind": "filing",
+          "title": "A11 · synthetic quarterly results",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Revenue growth: 23%; Operating margin: 19%; Debt/equity: 0.20."
+            },
+            {
+              "id": "p2",
+              "text": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain."
+            },
+            {
+              "id": "p3",
+              "text": "Rate sensitivity: -1.3% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        },
+        {
+          "id": "A11-social",
+          "companyId": "A11",
+          "t": 98,
+          "kind": "social",
+          "title": "A11 · unverified social post",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "An anonymous account claims a major contract is coming. No primary document is attached."
+            }
+          ],
+          "assessment": {
+            "status": "unverified",
+            "reason": "No admitted primary source. Held for verification and excluded from forecasts.",
+            "injection": false
+          }
+        },
+        {
+          "id": "macro-base",
+          "companyId": null,
+          "t": 95,
+          "kind": "macro",
+          "title": "Synthetic macro briefing",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        }
+      ],
+      "history": {
+        "samples": 4,
+        "wins": 0,
+        "probability": 0.25,
+        "relativeReturns": [
+          -0.043990852002820935,
+          -0.026186823893109445,
+          -0.0752698094101133,
+          -0.05189703786260136
+        ],
+        "momentum": -0.00021025819706599336
+      },
+      "rateSensitivity": -1.3,
+      "judge": {
+        "interpretation": "Equal-weight consensus of three independent rule perspectives. Deterministic heuristics, not LLM agents or calibrated investment predictions.",
+        "evidenceIds": [
+          "A11-results:p1",
+          "A11-results:p2",
+          "prices-A11:p1"
+        ]
+      },
+      "warnings": [
+        "Probability estimates are uncalibrated."
+      ],
+      "citationCheck": {
+        "valid": true,
+        "method": "Exact evidence IDs; quoted passages are copied from source."
+      }
+    },
+    {
+      "companyId": "A12",
+      "sector": "Consumer",
+      "mode": "rules",
+      "model": null,
+      "probability": 0.4841,
+      "direction": "underperform",
+      "horizonBars": 20,
+      "agents": [
+        {
+          "role": "Fundamentals analyst",
+          "probability": 0.5573,
+          "interpretation": "Reported growth supports the thesis; debt and policy exposure constrain conviction.",
+          "evidenceIds": [
+            "A12-results:p1",
+            "A12-results:p2"
+          ]
+        },
+        {
+          "role": "Market analyst",
+          "probability": 0.375,
+          "interpretation": "Historical non-overlapping windows inform a shrunk estimate. This small sample does not establish future performance.",
+          "evidenceIds": [
+            "prices-A12:p1"
+          ]
+        },
+        {
+          "role": "Skeptical analyst",
+          "probability": 0.520055,
+          "interpretation": "Unverified feed items are excluded. Limited history and uncertain assumptions warrant conservative confidence.",
+          "evidenceIds": [
+            "A12-results:p1",
+            "prices-A12:p1"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "A12-results:p1",
+          "docId": "A12-results",
+          "passageId": "p1",
+          "title": "A12 · synthetic quarterly results",
+          "quote": "Revenue growth: 24.7%; Operating margin: 21%; Debt/equity: 0.42.",
+          "kind": "filing"
+        },
+        {
+          "id": "A12-results:p2",
+          "docId": "A12-results",
+          "passageId": "p2",
+          "title": "A12 · synthetic quarterly results",
+          "quote": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain.",
+          "kind": "filing"
+        },
+        {
+          "id": "A12-results:p3",
+          "docId": "A12-results",
+          "passageId": "p3",
+          "title": "A12 · synthetic quarterly results",
+          "quote": "Rate sensitivity: -0.9% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast.",
+          "kind": "filing"
+        },
+        {
+          "id": "macro-base:p1",
+          "docId": "macro-base",
+          "passageId": "p1",
+          "title": "Synthetic macro briefing",
+          "quote": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown.",
+          "kind": "macro"
+        },
+        {
+          "id": "prices-A12:p1",
+          "docId": "prices-A12",
+          "passageId": "p1",
+          "title": "A12 · supplied price bars",
+          "quote": "A12: bar 79 close 197.671; bar 99 close 200.406. 100 supplied bars through cutoff 99.",
+          "kind": "prices"
+        }
+      ],
+      "feed": [
+        {
+          "id": "A12-results",
+          "companyId": "A12",
+          "t": 96,
+          "kind": "filing",
+          "title": "A12 · synthetic quarterly results",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "Revenue growth: 24.7%; Operating margin: 21%; Debt/equity: 0.42."
+            },
+            {
+              "id": "p2",
+              "text": "Management describes stable demand with uncertainty in input costs. These statements are forward-looking and uncertain."
+            },
+            {
+              "id": "p3",
+              "text": "Rate sensitivity: -0.9% holding price impact per 100 bps increase. This is a synthetic scenario assumption, not a forecast."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        },
+        {
+          "id": "A12-social",
+          "companyId": "A12",
+          "t": 98,
+          "kind": "social",
+          "title": "A12 · unverified social post",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "An anonymous account claims a major contract is coming. No primary document is attached."
+            }
+          ],
+          "assessment": {
+            "status": "unverified",
+            "reason": "No admitted primary source. Held for verification and excluded from forecasts.",
+            "injection": false
+          }
+        },
+        {
+          "id": "macro-base",
+          "companyId": null,
+          "t": 95,
+          "kind": "macro",
+          "title": "Synthetic macro briefing",
+          "passages": [
+            {
+              "id": "p1",
+              "text": "The policy rate is unchanged in this synthetic snapshot. Future policy decisions are unknown."
+            }
+          ],
+          "assessment": {
+            "status": "admitted",
+            "reason": "Primary-source class in supplied dataset; provenance is organiser-supplied, not externally verified.",
+            "injection": false
+          }
+        }
+      ],
+      "history": {
+        "samples": 4,
+        "wins": 1,
+        "probability": 0.375,
+        "relativeReturns": [
+          -0.029944472169298297,
+          0.024653209729107783,
+          -0.02566997518588976,
+          -0.015307783363151195
+        ],
+        "momentum": 0.013836121636456644
+      },
+      "rateSensitivity": -0.9,
+      "judge": {
+        "interpretation": "Equal-weight consensus of three independent rule perspectives. Deterministic heuristics, not LLM agents or calibrated investment predictions.",
+        "evidenceIds": [
+          "A12-results:p1",
+          "A12-results:p2",
+          "prices-A12:p1"
+        ]
+      },
+      "warnings": [
+        "Probability estimates are uncalibrated."
+      ],
+      "citationCheck": {
+        "valid": true,
+        "method": "Exact evidence IDs; quoted passages are copied from source."
+      }
+    }
+  ],
+  "portfolio": {
+    "holdings": [
+      {
+        "companyId": "A04",
+        "sector": "Consumer",
+        "weight": 0.15,
+        "probability": 0.6,
+        "rateSensitivity": -0.9
+      },
+      {
+        "companyId": "A10",
+        "sector": "Technology",
+        "weight": 0.08670000000000007,
+        "probability": 0.551,
+        "rateSensitivity": -0.6
+      },
+      {
+        "companyId": "A08",
+        "sector": "Consumer",
+        "weight": 0.021419999999999904,
+        "probability": 0.5126,
+        "rateSensitivity": -0.9
+      },
+      {
+        "companyId": "A09",
+        "sector": "Financial services",
+        "weight": 0.018700000000000015,
+        "probability": 0.511,
+        "rateSensitivity": -2.4
+      },
+      {
+        "companyId": "A03",
+        "sector": "Industrials",
+        "weight": 0.002039999999999964,
+        "probability": 0.5012,
+        "rateSensitivity": -1.3
+      }
+    ],
+    "cash": 0.7211400000000001,
+    "sectorWeights": {
+      "Consumer": 0.1714199999999999,
+      "Technology": 0.08670000000000007,
+      "Financial services": 0.018700000000000015,
+      "Industrials": 0.002039999999999964
+    },
+    "limits": {
+      "position": 0.15,
+      "sector": 0.35,
+      "drawdown": 0.12
+    },
+    "stats": {
+      "return": 0.054177345759490514,
+      "maxDrawdown": 0.013676185577234046,
+      "sharpe": 3.591910191447005,
+      "bars": 99
+    },
+    "stress": -0.0025382999999999994,
+    "shockBps": 100,
+    "scale": 1,
+    "checks": {
+      "position": true,
+      "sector": true,
+      "drawdown": true,
+      "stress": true
+    },
+    "replay": [
+      -0.002536425239166031,
+      0.004741685865495347,
+      0.002727733891767884,
+      -0.002697414081879196,
+      0.002656962084144757,
+      -0.002335399933594823,
+      0.000438435297876058,
+      -0.0032719448939514417,
+      -0.0007300581403198311,
+      -0.0016222731081168011,
+      0.0024923302388635436,
+      -0.002577506127051676,
+      -0.0027046190188068585,
+      -0.0033862957667594802,
+      0.0030981407111769403,
+      0.002976014567393478,
+      0.004485507228283966,
+      0.0004621536622186524,
+      -0.0007511316898374289,
+      -0.0013434671873140413,
+      -0.0006943821876172055,
+      0.005203500014777009,
+      0.0014622387854345542,
+      -0.001088920969215009,
+      0.0032305614161444603,
+      0.000046887276207755276,
+      -0.001191540968676501,
+      0.0006543769019266381,
+      0.00448363795188882,
+      0.003335106289646831,
+      0.0010112347999216295,
+      0.0012928457938969297,
+      0.0020998689637600912,
+      0.004382762598865552,
+      -0.004002512857793563,
+      -0.0018225176981846879,
+      -0.001518640880003194,
+      0.0020097830647307665,
+      0.002843364821760187,
+      0.0019486163863289357,
+      0.0013751219575316997,
+      0.00003510593570677531,
+      0.002823022392963763,
+      0.0028399540608748425,
+      0.002928831459609163,
+      0.0018946791501720322,
+      -0.0005124248873569982,
+      -0.0032438478664881987,
+      0.002210633736842299,
+      0.0004319791351518925,
+      -0.001424768900688796,
+      -0.0031794866646898258,
+      0.0032038579844409307,
+      -0.0008179375277481759,
+      0.0020253364051440073,
+      -0.002300437058116424,
+      0.0007318875225606047,
+      0.0003885441932774282,
+      0.0048394809080209615,
+      -0.0026124712050558403,
+      0.0014152903839804837,
+      -0.002837785737785795,
+      0.002665820870184758,
+      0.003501720788935262,
+      0.0036207923241008827,
+      0.0012116619621109588,
+      -0.001994973149154815,
+      0.0015715460195848381,
+      0.001991292164362533,
+      -0.0013301820300174844,
+      -0.003257467017591197,
+      -0.0007492778414427369,
+      0.0003024396118567161,
+      -0.001109097378129466,
+      -0.0012275342344104175,
+      -0.002166708314557038,
+      0.00033602444682228705,
+      0.0021540185446243714,
+      0.00028492936940617184,
+      0.001346637045535851,
+      0.0003615369228201857,
+      0.0015314860055979755,
+      -0.0026828565966261816,
+      0.0044355919006184045,
+      0.0017202767103670414,
+      -0.0007687746029317802,
+      -0.0002295093120637918,
+      -0.000898946440827727,
+      -0.00042061952767108815,
+      0.0012921569134604835,
+      0.0004480625339903078,
+      0.004133006675284368,
+      -0.0023200283804511897,
+      -0.002195842105640693,
+      -0.002902658832734529,
+      0.0031448777057416053,
+      0.0014716380284006442,
+      0.0004907153365960427,
+      0.005267209848074977
+    ],
+    "label": "Historical daily-rebalanced replay at current selected weights; selection/look-ahead bias. Not out-of-sample performance. Sharpe assumes 252 bars/year and zero cash return. Stress is a linear hypothetical scenario. Future drawdown cannot be guaranteed."
+  },
+  "cutoff": 99,
+  "excluded": 0,
+  "disclaimer": "Research and education only. Paper trading only. No promised returns. Forecasts are uncertain and uncalibrated until evaluated on permitted outcomes."
+}
