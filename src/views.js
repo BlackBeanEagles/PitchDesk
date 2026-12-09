@@ -3,6 +3,11 @@ export const uiEscape=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
 const uiPct=(x,d=0)=>Number.isFinite(x)?`${(x*100).toFixed(d)}%`:'—';
 export function navIcon(name){
   const paths={
+    data:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/>',
+    sessions:'<path d="M3 6h7l2 3h9v11H3V6zM7 3h14v3"/>',
+    comparisons:'<path d="M9 3v18m6-18v18M3 8h6m6 8h6M3 16h6m6-8h6"/>',
+    report:'<path d="M5 3h10l4 4v14H5V3zm9 0v5h5M8 12h8m-8 4h8"/>',
+    tour:'<circle cx="12" cy="12" r="9"/><path d="m16 8-3 5-5 3 3-5 5-3z"/>',
     about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/>',
     overview:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     research:'<path d="M4 19V5m0 14h16M8 14l4-5 4 3 4-7"/>',

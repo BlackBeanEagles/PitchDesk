@@ -1,0 +1,6 @@
+{
+  "name": "Time Machine · 50-company synthetic sandbox",
+  "synthetic": true,
+  "cutoff": 99,
+  "horizonBars": 20
+}

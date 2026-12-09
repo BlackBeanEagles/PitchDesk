@@ -82,7 +82,7 @@ The allocator is long-only with cash, no leverage, and configurable position/sec
 
 Metrics replay **current selected weights, rebalanced daily, over supplied history**. This contains selection/composition look-ahead bias and is not an out-of-sample backtest. Sharpe assumes 252 bars/year, zero cash return and no transaction costs. The replay check cannot pass without shared return observations. Historical limits do not cap future losses. Rate stress is a hypothetical linear scenario.
 
-Forecast commitments store probability, horizon, model, exact evidence, feed snapshot, wall-clock time and a noncryptographic dataset identifier. They are append-only in the UI but stored in editable browser localStorage, **not a tamper-proof server ledger**. Export before judging for an independent timestamp. Research results reset to clearly labelled rules on reload; exported bundles retain model research.
+Forecast commitments store probability, horizon, model, exact evidence, feed snapshot, wall-clock time and a noncryptographic dataset identifier. They are append-only in the UI but stored in editable browser localStorage, **not a tamper-proof server ledger**. Export before judging for an independent timestamp. Research results restore from browser IndexedDB only when the frozen dataset, event state, horizon and exact evidence match. Model outputs are revalidated. Exported sessions can be moved between devices; saved browser sessions are not cloud sync.
 
 Released outcomes are separate evaluation inputs and never enter research:
 
@@ -101,7 +101,7 @@ Pattern-based injection checks can miss obfuscation. Citations prove source exis
 ## Validate
 
 ```sh
-node --test tests/engine.test.mjs
+node --test tests/*.test.mjs
 node scripts/build.mjs
 node scripts/validate-artifact.mjs
 node tests/live-ollama.mjs
@@ -116,3 +116,15 @@ The handbook requires both competition rounds. The final asks for a deployed lin
 AI coding assistant used: **OpenAI Codex**. Research provider: **Ollama** when enabled, using the recorded local model. The rules sandbox is deterministic. Runtime: Node.js locally and Cloudflare Worker hosted. Respect each model's licence.
 
 Research and education only. Paper trading only. No investment advice or promised returns.
+
+
+## Enhanced research workflow
+
+- **Data room (`#data`)**: upload canonical JSON or map a price CSV. `BENCHMARK` rows contain the benchmark; company rows share integer bar IDs. Download templates for both prices and exact source passages. Review validation, excluded future records and source coverage before confirming the import. A pre-import research session is saved when browser storage is available. The official dataset has not been supplied and no public official download was found on the event page; the 12- and 50-company demos are explicitly synthetic. No outside market facts are substituted. PDFs need exact passages extracted into the CSV template; automatic PDF extraction is not implemented.
+- **Live progress**: POST `/api/research` with `stream:true` returns newline-delimited JSON. Actual agent stages include running, retrying, complete and failed; final validated research uses a `result` event. Rules stages complete immediately. An error is explicit, never a silent model fallback.
+- **Saved sessions (`#sessions`)**: completed runs save automatically, or save with a name. Up to 20 recent sessions include the full frozen dataset, injected items, validated results and risk settings. The active session restores after reload. Sessions use IndexedDB on the current browser/device, independently of the forecast ledger in localStorage. Restoring a session preserves existing forecast commitments. Export/import sessions for portability; browser storage can be cleared or edited by the owner.
+- **Comparisons (`#comparisons`)**: completed shock reruns capture full before/after forecasts, paper allocations, cash, replay drawdown and stress. Select any of the 10 retained comparisons. Changed forecasts appear first; expand the full audit for all companies. Engine/model changes are disclosed because those differences cannot be attributed solely to the injected item. Failed reruns do not create successful comparisons.
+- **Guided tour (`#tour`)**: five optional stops in the live workspace. It does not submit events, import data or commit forecasts automatically.
+- **Client report (`#report`)**: a readable brief containing the company thesis, analyst debate, paper allocations, source appendix and limitations. Download standalone HTML, or use the browser's Print / save as PDF control. HTML is the direct export; PDF creation uses the browser print dialog.
+
+The local and hosted app use the same import, research and report logic. Hosted rules research sends the frozen dataset to this Site's backend; local Ollama inference sends it only to the loopback server and local Ollama service. No external market data is fetched. Sessions and forecasts are local browser records, not shared cloud records.

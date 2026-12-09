@@ -34,3 +34,15 @@ const homeResponse=await workerModule.default.fetch(new Request('https://signald
 assert.equal(homeResponse.status,200);
 assert.ok((await homeResponse.text()).includes('/assets/financial-district.webp'));
 console.log('Hosted homepage and bundled WebP image routes passed.');
+const {Script}=await import('node:vm');
+const builtHTML=await readFile(resolve(projectRoot,'dist/client.html'),'utf8');
+const script=builtHTML.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
+assert.ok(script,'Bundled client script must exist.');new Script(script);
+const {sampleDataset}=await import('../src/sample.js');
+const stream=await workerModule.default.fetch(new Request('https://signaldesk.test/api/research',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dataset:sampleDataset(),companyId:'A04',mode:'rules',stream:true})}));
+assert.equal(stream.status,200);assert.match(stream.headers.get('Content-Type'),/ndjson/);
+const items=(await stream.text()).trim().split('\n').map(JSON.parse);
+assert.equal(items.filter(x=>x.type==='progress').length,6);assert.equal(items.at(-1).data.selected.companyId,'A04');
+const unavailable=await workerModule.default.fetch(new Request('https://signaldesk.test/api/research',{method:'POST',body:JSON.stringify({dataset:sampleDataset(),mode:'ollama',stream:true})}));
+assert.equal(JSON.parse((await unavailable.text()).trim()).type,'error');
+console.log('Bundled client syntax, hosted research stream and explicit Ollama-unavailable error passed.');

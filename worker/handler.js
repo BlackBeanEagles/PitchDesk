@@ -10,7 +10,16 @@ export default {
       if(path==='/api/research'&&request.method==='POST'){
         const origin=request.headers.get('Origin');if(origin&&origin!==new URL(request.url).origin)return response({error:'Cross-origin request rejected.'},403);
         const bytes=await request.arrayBuffer();if(bytes.byteLength>5000000)return response({error:'Dataset exceeds 5 MB.'},413);
-        return response(await analyse(JSON.parse(new TextDecoder().decode(bytes))));
+        const body=JSON.parse(new TextDecoder().decode(bytes));
+        if(body.stream){
+          const encoder=new TextEncoder();
+          const stream=new ReadableStream({async start(controller){
+            const emit=value=>controller.enqueue(encoder.encode(JSON.stringify(value)+'\n'));
+            try{emit({type:'result',data:await analyse(body,undefined,event=>emit({type:'progress',...event}))});}catch(e){emit({type:'error',error:e.message});}finally{controller.close();}
+          }});
+          return new Response(stream,{headers:{'Content-Type':'application/x-ndjson; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+        }
+        return response(await analyse(body));
       }
       return response({error:'Not found'},404);
     }catch(e){return response({error:e.message||'Research failed.'},400);}

@@ -115,7 +115,7 @@ export function refreshResearch(dataset,events,previous={}) {
     return [c.id,prior&&JSON.stringify(prior.evidence)===JSON.stringify(next.evidence)?{...prior,feed:next.feed}:next];
   }));
 }
-export async function ollamaResearch(dataset,companyId,events,model,generate) {
+export async function ollamaResearch(dataset,companyId,events,model,generate,onProgress=()=>{}) {
   const baseline=baselineResearch(dataset,companyId,events);
   let budget=0;const evidence=baseline.evidence.filter(e=>{if(budget+e.quote.length>13000)return false;budget+=e.quote.length;return true;}).slice(0,20);
   const context=JSON.stringify({companyId,task:`Probability of outperforming the supplied benchmark over ${dataset.horizonBars} bars`,historicalSummary:baseline.history,evidence});
@@ -124,7 +124,8 @@ export async function ollamaResearch(dataset,companyId,events,model,generate) {
   const validatedCall=async(role,content,brief='')=>{
     let correction='';
     for(let attempt=0;attempt<2;attempt++){
-      try{const raw=await generate(model,`${instruction}\nYour role: ${role}. ${brief} ${correction}`,content);return checkAgentOutput(raw,evidence,role);}catch(e){if(attempt)throw e;correction=`Previous response rejected: ${e.message}. Use only the supplied evidence IDs. Do not include any numeric assertion in the interpretation. Revise the response.`;}
+      onProgress({role,status:attempt?'retrying':'running',attempt:attempt+1});
+      try{const raw=await generate(model,`${instruction}\nYour role: ${role}. ${brief} ${correction}`,content);const checked=checkAgentOutput(raw,evidence,role);onProgress({role,status:'complete',attempt:attempt+1});return checked;}catch(e){if(attempt){onProgress({role,status:'failed',message:e.message});throw e;}correction=`Previous response rejected: ${e.message}. Use only the supplied evidence IDs. Do not include any numeric assertion in the interpretation. Revise the response.`;}
     }
   };
   // Independent contexts, sequential execution to fit small local GPUs.

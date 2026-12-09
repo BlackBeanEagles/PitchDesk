@@ -31,7 +31,15 @@ const server=http.createServer(async(req,res)=>{
       if(body.mode==='ollama'){
         if(!(await models()).includes(body.model))return send(res,400,{error:'Choose an installed Ollama model.'});
       }
-      busy=true;try{return send(res,200,await analyse(body,generate));}finally{busy=false;}
+      busy=true;try{
+        if(body.stream){
+          res.writeHead(200,{'Content-Type':'application/x-ndjson; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+          const emit=value=>{if(!res.destroyed)res.write(JSON.stringify(value)+'\n');};
+          try{const data=await analyse(body,generate,event=>emit({type:'progress',...event}));emit({type:'result',data});}catch(e){emit({type:'error',error:e.message});}
+          return res.end();
+        }
+        return send(res,200,await analyse(body,generate));
+      }finally{busy=false;}
     }
     send(res,404,{error:'Not found'});
   }catch(e){send(res,400,{error:e.message||'Request failed.'});}
