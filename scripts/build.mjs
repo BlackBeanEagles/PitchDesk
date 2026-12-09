@@ -9,6 +9,9 @@ const html=shell.replace('/* APP_CSS */',css+'\n'+light+'\n'+pageStyles+'\n'+enh
 await mkdir(new URL('dist/server/',root),{recursive:true});await mkdir(new URL('dist/.openai/',root),{recursive:true});
 const worker=`${strip(engine)}\n${strip(api)}\nconst APP_HTML=${JSON.stringify(html)};\nconst HERO_WEBP=${JSON.stringify(heroAsset.toString('base64'))};\n${handler}`;
 await writeFile(new URL('dist/client.html',root),html);
+await mkdir(new URL('public/assets/',root),{recursive:true});
+await writeFile(new URL('public/index.html',root),html);
+await copyFile(new URL('assets/financial-district.webp',root),new URL('public/assets/financial-district.webp',root));
 await writeFile(new URL('dist/server/index.js',root),worker);
 await writeFile(new URL('worker/index.js',root),worker);
 await copyFile(new URL('.openai/hosting.json',root),new URL('dist/.openai/hosting.json',root));

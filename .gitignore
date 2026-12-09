@@ -1,2 +1,8 @@
 dist/
 site.tar.gz
+public/
+.vercel/
+node_modules/
+.env
+.env.*
+!.env.example
