@@ -46,10 +46,13 @@ Source labels are an important trust boundary: filing, exchange and macro are tr
 
 ## Implementation
 
+The frontend opens on an Overview with active-snapshot metrics, a research radar, forecast distribution and prioritised feed alerts. Research includes live company/sector search, a browser-persisted watchlist, 20/40/all-history chart ranges, full source-type filtering and workflow navigation. Shock drafts are retained when navigating between views. All displayed values come from the current workspace; no live-market status is implied. Watchlists are stored separately as browser UI preferences.
+
 * `src/engine.js`: dataset validation, cutoff filtering, evidence and feed classification, rules baseline, local-agent orchestration, deterministic allocation, risk checks and Brier score.
 * `src/api.js`: shared analysis API.
 * `server.mjs`: local HTTP server and fixed-origin Ollama bridge.
 * `src/app.js`, `src/index.html`, `src/styles.css`: responsive UI, source inspection, English/Hindi explanations, dataset imports, browser persistence and exports.
+* `src/views.js`: overview, workflow, research-universe and icon components.
 * `src/sample.js`: reproducible synthetic fixtures.
 * `scripts/build.mjs`: dependency-free bundling.
 * `worker/handler.js`: hosted API. `worker/index.js` and `dist/` are generated; edit source modules instead.
