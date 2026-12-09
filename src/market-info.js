@@ -60,7 +60,7 @@ export function sourceMarkup(source, locator = "") {
   } catch {
     return "";
   }
-  return `<div class="source-provenance"><a href="${marketEscape(source.url)}" target="_blank" rel="noopener noreferrer">${marketEscape(source.provider || "Open original source")}</a><span>Retrieved ${marketEscape(marketDate(source.retrievedAt))}</span>${source.publishedAt ? `<span>Published ${marketEscape(marketDate(source.publishedAt))}</span>` : ""}${locator ? `<span>Locator: ${marketEscape(locator)}</span>` : ""}</div>`;
+  return `<div class="source-provenance"><a href="${marketEscape(source.url)}" target="_blank" rel="noopener noreferrer">${marketEscape(source.provider || "Open original source")}</a><span>${source.archived ? "Archived excerpt · original retrieval" : "Retrieved"} ${marketEscape(marketDate(source.retrievedAt))}</span>${source.publishedAt ? `<span>Published ${marketEscape(marketDate(source.publishedAt))}</span>` : ""}${locator ? `<span>Locator: ${marketEscape(locator)}</span>` : ""}</div>`;
 }
 export function marketStatusView(dataset, loading = false, fault = "") {
   const e = marketEscape,

@@ -30,6 +30,7 @@ export function validateSource(raw) {
   const result = {
     provider: text(raw.provider, 100) || url.hostname,
     url: url.href,
+    ...(raw.archived === true ? { archived: true } : {}),
   };
   for (const key of ["retrievedAt", "publishedAt", "marketTime"])
     if (raw[key] !== undefined) {

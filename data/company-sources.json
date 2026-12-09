@@ -1,0 +1,92 @@
+{
+  "notice": "Actual official-page excerpts captured by the connector. Used only as visibly dated archival evidence when an upstream page is blocked. Not current financial statements.",
+  "documents": [
+    {
+      "id": "official-RELIANCE",
+      "companyId": "RELIANCE",
+      "t": 124,
+      "kind": "company",
+      "title": "Reliance · financial and operational results",
+      "passages": [
+        {
+          "id": "tr-1",
+          "text": "Financial and Operational Performance of Reliance Industries Limited (RIL) for the Quarter and Half Year ended 30th September 2026 RIL Communication | 30-10-2026",
+          "locator": "Table row 1 in extracted main content"
+        }
+      ],
+      "source": {
+        "provider": "www.ril.com",
+        "url": "https://www.ril.com/news-media/press-releases/financial-and-operational-performance-reliance-industries-limited-ril-2",
+        "retrievedAt": "2026-12-09T20:01:17.304Z"
+      }
+    },
+    {
+      "id": "official-INFY",
+      "companyId": "INFY",
+      "t": 124,
+      "kind": "company",
+      "title": "Infosys · official investor financial FAQ",
+      "passages": [
+        {
+          "id": "p-11",
+          "text": "3) What is the revenue and profit of Infosys for the recently concluded quarter and for the recently concluded annual year?",
+          "locator": "Paragraph 11 in extracted main content"
+        },
+        {
+          "id": "tr-3",
+          "text": "Q2 FY27 net profits (after non-controlling interests) 7,823 817",
+          "locator": "Table row 3 in extracted main content"
+        },
+        {
+          "id": "tr-5",
+          "text": "FY 26 net profits (after non-controlling interests) 29,440 3,313",
+          "locator": "Table row 5 in extracted main content"
+        },
+        {
+          "id": "p-12",
+          "text": "4) What is the 5-year revenue and profit CAGR of Infosys?",
+          "locator": "Paragraph 12 in extracted main content"
+        }
+      ],
+      "source": {
+        "provider": "www.infosys.com",
+        "url": "https://www.infosys.com/investors/shareholder-services/faqs.html",
+        "retrievedAt": "2026-12-09T20:01:17.304Z"
+      }
+    },
+    {
+      "id": "official-TCS",
+      "companyId": "TCS",
+      "t": 124,
+      "kind": "company",
+      "title": "TCS · official investor financial FAQ",
+      "passages": [
+        {
+          "id": "p-34",
+          "text": "Geographically, TCS operates in all five continents, with North America and Europe constituting the largest markets for our services. We derive over a fifth of our revenues from emerging markets such as India, Asia-Pacific, Latin America and Middle-East & Africa.",
+          "locator": "Paragraph 34 in extracted main content"
+        },
+        {
+          "id": "p-40",
+          "text": "TCS is headquartered in Mumbai, India, and has a global presence in 50 countries with 187 Solution centers in 19 countries. Learn more about TCS' offices in different countries.",
+          "locator": "Paragraph 40 in extracted main content"
+        },
+        {
+          "id": "p-47",
+          "text": "08. What is TCS’ revenue and net income for the recently concluded quarter and year?",
+          "locator": "Paragraph 47 in extracted main content"
+        },
+        {
+          "id": "tr-9",
+          "text": "Outlook long term credit rating Stable Stable Stable",
+          "locator": "Table row 9 in extracted main content"
+        }
+      ],
+      "source": {
+        "provider": "www.tcs.com",
+        "url": "https://www.tcs.com/investor-relations/investor-faqs",
+        "retrievedAt": "2026-12-09T20:01:17.304Z"
+      }
+    }
+  ]
+}

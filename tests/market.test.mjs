@@ -143,8 +143,11 @@ test("connector rejects arbitrary providers and price failures; optional sources
       ? mock(url)
       : new Response("unavailable", { status: 503 }),
   );
-  assert.equal(d.documents.length, 0);
-  assert.equal(d.market.warnings.length, 2);
+  assert.equal(d.documents.length, 1);
+  assert.equal(d.documents[0].source.archived, true);
+  assert.ok(d.documents[0].source.retrievedAt < d.market.fetchedAt);
+  assert.match(sourceMarkup(d.documents[0].source), /Archived excerpt/);
+  assert.equal(d.market.warnings.length, 3);
   assert.equal(d.synthetic, false);
 });
 test("freshness avoids live-price claims and source links cannot execute imported scripts", () => {

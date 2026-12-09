@@ -1,5 +1,6 @@
 import { validateDataset } from "./engine.js";
 import { MARKET_CATALOG } from "./market-info.js";
+import sourceArchive from "../data/company-sources.json" with { type: "json" };
 
 const TTL = 300000,
   MAX_BYTES = 2_000_000;
@@ -296,6 +297,22 @@ export async function fetchIndianMarket(
             warnings.push(
               `${c.id} news feed unavailable: ${responses[1].reason.message}`,
             );
+          if (!docs.some((d) => d.kind === "company")) {
+            const archived = sourceArchive.documents.find(
+              (d) => d.companyId === c.id && d.source.url === c.officialURL,
+            );
+            if (archived) {
+              docs.push({
+                ...structuredClone(archived),
+                t: cutoff,
+                title: c.officialTitle + " · archived excerpt",
+                source: { ...archived.source, archived: true },
+              });
+              warnings.push(
+                `${c.id}: using archived official-page excerpts retrieved ${archived.source.retrievedAt}. Check the original page for newer information.`,
+              );
+            }
+          }
           return docs;
         }),
       )
