@@ -122,3 +122,19 @@ test("search keeps keyboard focus and caret after dynamic rendering", async () =
     w.close();
   }
 });
+test("visible brand matches the browser title on home and About", async () => {
+  for (const route of ["", "#about"]) {
+    const dom = await open(route);
+    try {
+      const document = dom.window.document;
+      assert.match(document.title, /PitchDesk/);
+      assert.match(
+        document.querySelector(".client-brand").textContent,
+        /PitchDesk/,
+      );
+      assert.doesNotMatch(document.body.textContent, /signaldesk/i);
+    } finally {
+      dom.window.close();
+    }
+  }
+});
