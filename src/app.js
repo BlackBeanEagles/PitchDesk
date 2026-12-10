@@ -234,7 +234,7 @@ function stat(label, value, note, cls = "") {
 const chart = (company) => chartView(company, { dataset, chartRange });
 function render() {
   focusedControl = rememberFocus(document) || focusedControl;
-  document.title = `${titles[tab]} · SignalDesk`;
+  document.title = `${titles[tab]} · PitchDesk`;
   const r = current(),
     p = portfolio(),
     admitted = r.feed.filter((f) => f.assessment.status === "admitted").length,
@@ -313,7 +313,7 @@ function render() {
                             ? learnView()
                             : workspaceView();
   $("#app").innerHTML =
-    `<div class="app-backdrop ${clientPage ? "" : "workspace-backdrop"}" aria-hidden="true"><img src="/assets/financial-district.webp" alt="" fetchpriority="high"></div><a class="skip-link" href="#main-content">Skip to content</a><div class="layout ${clientPage ? "client-home" : "research-workspace"}"><aside class="sidebar"><button class="brand brand-button" data-tab="overview" aria-label="SignalDesk overview"><div class="brandmark"><span></span><span></span><span></span></div><div><strong>SignalDesk<span class="brand-period">.</span></strong><small>THE AI RESEARCH DESK</small></div></button><div><div class="eyebrow nav-label">Workspace</div><nav class="nav" aria-label="Main navigation">${Object.entries(
+    `<div class="app-backdrop ${clientPage ? "" : "workspace-backdrop"}" aria-hidden="true"><img src="/assets/financial-district.webp" alt="" fetchpriority="high"></div><a class="skip-link" href="#main-content">Skip to content</a><div class="layout ${clientPage ? "client-home" : "research-workspace"}"><aside class="sidebar"><button class="brand brand-button" data-tab="overview" aria-label="PitchDesk overview"><div class="brandmark"><span></span><span></span><span></span></div><div><strong>PitchDesk<span class="brand-period">.</span></strong><small>THE AI RESEARCH DESK</small></div></button><div><div class="eyebrow nav-label">Workspace</div><nav class="nav" aria-label="Main navigation">${Object.entries(
       titles,
     )
       .map(
@@ -322,7 +322,7 @@ function render() {
       )
       .join(
         "",
-      )}</nav></div><div class="sidebar-help"><span>${navIcon("shield")}</span><strong>Built to question the noise.</strong><p>Sources first. Paper trades only. Uncertainty always visible.</p><button class="button small subtle" data-tab="learn">Explore the Learning Lab</button></div><div class="sidebar-bottom"><div class="workspace-name"><span class="workspace-icon">PW</span><div>PromptWaves<small class="muted" style="display:block">Research workspace</small></div></div><span class="connection-label">${navIcon(status.ollama ? "link" : "workspace")}${status.ollama ? "Local model connected" : status.local ? "Local research · rules mode" : "Rules-based research"}</span></div></aside><div class="app-main">${clientPage ? clientHeader({ menuOpen: clientMenuOpen, active: tab }) : `<header class="topbar"><div class="breadcrumb">Research workspace <span class="crumb-divider">/</span><b>${titles[tab]}</b></div><div class="top-actions">${pill(dataset.market ? "Daily data · " + dataset.market.lastBarAt.slice(0, 10) : `Snapshot · T${dataset.cutoff}`)}${pill(dataset.synthetic ? "Synthetic data" : dataset.market ? "Real market data" : "Imported snapshot", dataset.synthetic ? "amber" : "mint")}<button class="button subtle" data-action="export" aria-label="Export research">${navIcon("download")}<span>Export research</span></button></div></header>`}<main class="content ${clientPage ? "client-content" : ""} ${tab === "court" ? "agent-view" : ""}" id="main-content" tabindex="-1">${clientPage ? "" : `<div class="page-heading"><div><div class="eyebrow">${tab === "overview" ? "YOUR INTELLIGENCE WORKSPACE" : "SignalDesk / " + titles[tab]}</div><h1>${headings[tab]}</h1><p>${descriptions[tab]}</p></div>${tab === "overview" ? `<button class="button subtle" data-tab="workspace">${navIcon("workspace")}Manage workspace</button>` : ""}</div>`}${!storageReady && !clientPage ? '<div class="notice info" role="status">Restoring saved research on this browser…</div>' : ""}${error ? `<div class="notice error" role="alert">${esc(error)}</div>` : ""}${tourActive && tab !== "tour" ? `<div class="tour-return"><span>Walkthrough · ${tourStep + 1} / 5 · ${esc(TOUR_STEPS[tourStep].title)}</span><button class="button small" data-tab="tour">Return to walkthrough</button></div>` : ""}${!clientPage && (busy || ["research", "court", "portfolio"].includes(tab)) ? progressView(activity, busy) : ""}${!clientPage ? marketStatusView(dataset, marketLoading, marketFault) : ""}${["research", "court", "league", "portfolio", "learn"].includes(tab) ? `${workflowView({ active: tab, companyId: selected, committed: ledger.some((f) => f.companyId === selected && f.snapshot === fingerprint(dataset)) })}${runbar()}` : ""}${body}${tab === "overview" ? '<button class="first-tour" data-tab="tour">New to SignalDesk? Take the guided tour.</button>' : ""}<footer class="footer"><div class="footer-brand">${navIcon("shield")}Evidence before opinion.</div><p>${esc(DISCLAIMER)}</p><div class="footer-meta"><span>Snapshot <span class="mono">${fingerprint(dataset)}</span> · ${dataset.market ? "Yahoo Finance + official company sources" : dataset.synthetic ? "Synthetic demo · no real market facts" : "Imported sources"}</span><span>${status.local ? "Local workspace · inference stays on this computer" : "Research workspace · paper trading only"}</span></div></footer></main></div></div>`;
+      )}</nav></div><div class="sidebar-help"><span>${navIcon("shield")}</span><strong>Built to question the noise.</strong><p>Sources first. Paper trades only. Uncertainty always visible.</p><button class="button small subtle" data-tab="learn">Explore the Learning Lab</button></div><div class="sidebar-bottom"><div class="workspace-name"><span class="workspace-icon">PD</span><div>PitchDesk<small class="muted" style="display:block">Research workspace</small></div></div><span class="connection-label">${navIcon(status.ollama ? "link" : "workspace")}${status.ollama ? "Local model connected" : status.local ? "Local research · rules mode" : "Rules-based research"}</span></div></aside><div class="app-main">${clientPage ? clientHeader({ menuOpen: clientMenuOpen, active: tab }) : `<header class="topbar"><div class="breadcrumb">Research workspace <span class="crumb-divider">/</span><b>${titles[tab]}</b></div><div class="top-actions">${pill(dataset.market ? "Daily data · " + dataset.market.lastBarAt.slice(0, 10) : `Snapshot · T${dataset.cutoff}`)}${pill(dataset.synthetic ? "Synthetic data" : dataset.market ? "Real market data" : "Imported snapshot", dataset.synthetic ? "amber" : "mint")}<button class="button subtle" data-action="export" aria-label="Export research">${navIcon("download")}<span>Export research</span></button></div></header>`}<main class="content ${clientPage ? "client-content" : ""} ${tab === "court" ? "agent-view" : ""}" id="main-content" tabindex="-1">${clientPage ? "" : `<div class="page-heading"><div><div class="eyebrow">${tab === "overview" ? "YOUR INTELLIGENCE WORKSPACE" : "PitchDesk / " + titles[tab]}</div><h1>${headings[tab]}</h1><p>${descriptions[tab]}</p></div>${tab === "overview" ? `<button class="button subtle" data-tab="workspace">${navIcon("workspace")}Manage workspace</button>` : ""}</div>`}${!storageReady && !clientPage ? '<div class="notice info" role="status">Restoring saved research on this browser…</div>' : ""}${error ? `<div class="notice error" role="alert">${esc(error)}</div>` : ""}${tourActive && tab !== "tour" ? `<div class="tour-return"><span>Walkthrough · ${tourStep + 1} / 5 · ${esc(TOUR_STEPS[tourStep].title)}</span><button class="button small" data-tab="tour">Return to walkthrough</button></div>` : ""}${!clientPage && (busy || ["research", "court", "portfolio"].includes(tab)) ? progressView(activity, busy) : ""}${!clientPage ? marketStatusView(dataset, marketLoading, marketFault) : ""}${["research", "court", "league", "portfolio", "learn"].includes(tab) ? `${workflowView({ active: tab, companyId: selected, committed: ledger.some((f) => f.companyId === selected && f.snapshot === fingerprint(dataset)) })}${runbar()}` : ""}${body}${tab === "overview" ? '<button class="first-tour" data-tab="tour">New to PitchDesk? Take the guided tour.</button>' : ""}<footer class="footer"><div class="footer-brand">${navIcon("shield")}Evidence before opinion.</div><p>${esc(DISCLAIMER)}</p><div class="footer-meta"><span>Snapshot <span class="mono">${fingerprint(dataset)}</span> · ${dataset.market ? "Yahoo Finance + official company sources" : dataset.synthetic ? "Synthetic demo · no real market facts" : "Imported sources"}</span><span>${status.local ? "Local workspace · inference stays on this computer" : "Research workspace · paper trading only"}</span></div></footer></main></div></div>`;
   restoreShock();
   if (!document.querySelector("dialog[open]"))
     restoreFocus(document, focusedControl);
@@ -858,19 +858,19 @@ document.addEventListener("click", async (e) => {
   if (action === "commit") return commit();
   if (action === "check-status") return checkStatus();
   if (action === "sample-download")
-    return download("signaldesk-synthetic-dataset.json", sampleDataset());
+    return download("pitchdesk-synthetic-dataset.json", sampleDataset());
   if (action === "dataset-download")
-    return download("signaldesk-dataset.json", dataset);
+    return download("pitchdesk-dataset.json", dataset);
   if (action === "export-ledger")
-    return download("signaldesk-forecast-ledger.json", ledger);
+    return download("pitchdesk-forecast-ledger.json", ledger);
   if (action === "export-portfolio")
-    return download("signaldesk-paper-portfolio.json", {
+    return download("pitchdesk-paper-portfolio.json", {
       snapshot: fingerprint(dataset),
       ...portfolio(),
       disclaimer: DISCLAIMER,
     });
   if (action === "backup")
-    return download("signaldesk-workspace.json", {
+    return download("pitchdesk-workspace.json", {
       version: 1,
       dataset,
       events,
@@ -880,7 +880,7 @@ document.addEventListener("click", async (e) => {
       shockBps,
     });
   if (action === "export")
-    return download("signaldesk-submission.json", {
+    return download("pitchdesk-submission.json", {
       version: 1,
       exportedAt: new Date().toISOString(),
       snapshot: fingerprint(dataset),
@@ -1325,7 +1325,7 @@ async function enhancementClick(target) {
         "get",
         "saved-" + target.dataset.exportSession,
       );
-      download("signaldesk-research-session.json", s);
+      download("pitchdesk-research-session.json", s);
     } catch (e) {
       error = e.message;
       render();
@@ -1356,7 +1356,7 @@ async function enhancementClick(target) {
   }
   if (action === "download-report") {
     downloadText(
-      `signaldesk-${selected}-research-brief.html`,
+      `pitchdesk-${selected}-research-brief.html`,
       researchReportHTML(captureState()),
       "text/html",
     );
@@ -1367,7 +1367,7 @@ async function enhancementClick(target) {
     return true;
   }
   if (action === "export-comparisons") {
-    download("signaldesk-shock-comparisons.json", comparisons);
+    download("pitchdesk-shock-comparisons.json", comparisons);
     return true;
   }
   if (action === "prices-template") {
@@ -1387,7 +1387,7 @@ async function enhancementClick(target) {
     return true;
   }
   if (action === "full-sample-download") {
-    download("signaldesk-50-company-synthetic.json", sampleDataset(50));
+    download("pitchdesk-50-company-synthetic.json", sampleDataset(50));
     return true;
   }
   if (

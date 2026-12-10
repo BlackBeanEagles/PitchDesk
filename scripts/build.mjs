@@ -89,5 +89,5 @@ await Promise.all([
   copyFile(at(".openai/hosting.json"), at("dist/.openai/hosting.json")),
 ]);
 console.log(
-  `Built SignalDesk: ${(Buffer.byteLength(js) / 1024).toFixed(1)} KB JS; ${(Buffer.byteLength(css) / 1024).toFixed(1)} KB CSS. Hashed assets; shared research engine.`,
+  `Built PitchDesk: ${(Buffer.byteLength(js) / 1024).toFixed(1)} KB JS; ${(Buffer.byteLength(css) / 1024).toFixed(1)} KB CSS. Hashed assets; shared research engine.`,
 );

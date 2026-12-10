@@ -1,4 +1,4 @@
-# SignalDesk implementation guide
+# PitchDesk implementation guide
 
 ## Demo sequence
 

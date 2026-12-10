@@ -5,6 +5,6 @@ if (!Number.isInteger(port) || port < 1 || port > 65535)
 const server = createLocalServer();
 server.listen(port, "127.0.0.1", () =>
   console.log(
-    `SignalDesk Local: http://127.0.0.1:${port}\nOllama stays on this computer. Ctrl+C stops the app.`,
+    `PitchDesk Local: http://127.0.0.1:${port}\nOllama stays on this computer. Ctrl+C stops the app.`,
   ),
 );
