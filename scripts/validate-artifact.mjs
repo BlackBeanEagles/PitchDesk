@@ -23,6 +23,12 @@ assert.equal(
 );
 
 console.log("Artifact is valid ESM and exports default.fetch");
+const logoResponse = await workerModule.default.fetch(
+  new Request("https://signaldesk.test/assets/pitchdesk-mark.svg"),
+);
+assert.equal(logoResponse.status, 200);
+assert.match(logoResponse.headers.get("Content-Type"), /image\/svg\+xml/);
+assert.match(await logoResponse.text(), /PitchDesk research mark/);
 const heroResponse = await workerModule.default.fetch(
   new Request("https://signaldesk.test/assets/financial-district.webp"),
 );

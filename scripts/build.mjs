@@ -14,10 +14,11 @@ const styleFiles = [
   "src/atmosphere.css",
   "src/accessibility.css",
 ];
-const [shell, styles, hero, client] = await Promise.all([
+const [shell, styles, hero, logo, client] = await Promise.all([
   read("src/index.html"),
   Promise.all(styleFiles.map(read)),
   readFile(at("assets/financial-district.webp")),
+  read("assets/pitchdesk-mark.svg"),
   build({
     absWorkingDir: fileURLToPath(root),
     entryPoints: ["src/app.js"],
@@ -65,6 +66,7 @@ const worker = await build({
   define: {
     APP_HTML: JSON.stringify(html),
     HERO_WEBP: JSON.stringify(hero.toString("base64")),
+    LOGO_SVG: JSON.stringify(logo),
     JS_ASSET_PATH: JSON.stringify(jsPath),
     CSS_ASSET_PATH: JSON.stringify(cssPath),
     APP_JS: JSON.stringify(js),
@@ -85,6 +87,10 @@ await Promise.all([
   copyFile(
     at("assets/financial-district.webp"),
     at("public/assets/financial-district.webp"),
+  ),
+  copyFile(
+    at("assets/pitchdesk-mark.svg"),
+    at("public/assets/pitchdesk-mark.svg"),
   ),
   copyFile(at(".openai/hosting.json"), at("dist/.openai/hosting.json")),
 ]);

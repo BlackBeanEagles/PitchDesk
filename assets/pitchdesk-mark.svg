@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">PitchDesk research mark</title>
+  <rect width="64" height="64" rx="15" fill="#204c68"/>
+  <circle cx="28" cy="27" r="15" fill="none" stroke="#f7fbff" stroke-width="3.5"/>
+  <path d="m39 38 11 11" fill="none" stroke="#f7fbff" stroke-linecap="round" stroke-width="5"/>
+  <rect x="19" y="30" width="4.5" height="9" rx="1.5" fill="#9bd7d2"/>
+  <rect x="26" y="24" width="4.5" height="15" rx="1.5" fill="#9bd7d2"/>
+  <rect x="33" y="19" width="4.5" height="20" rx="1.5" fill="#9bd7d2"/>
+</svg>

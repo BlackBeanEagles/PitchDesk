@@ -22,6 +22,8 @@ export default {
     try {
       if (path === "/" && request.method === "GET")
         return response(APP_HTML, 200, "text/html");
+      if (path === "/assets/pitchdesk-mark.svg" && request.method === "GET")
+        return response(LOGO_SVG, 200, "image/svg+xml");
       if (
         path === "/assets/financial-district.webp" &&
         request.method === "GET"

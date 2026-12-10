@@ -132,6 +132,10 @@ test("visible brand matches the browser title on home and About", async () => {
         document.querySelector(".client-brand").textContent,
         /PitchDesk/,
       );
+      assert.equal(
+        document.querySelector(".client-brandmark img").getAttribute("src"),
+        "/assets/pitchdesk-mark.svg",
+      );
       assert.doesNotMatch(document.body.textContent, /signaldesk/i);
     } finally {
       dom.window.close();

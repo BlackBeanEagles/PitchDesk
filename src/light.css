@@ -634,6 +634,18 @@ input[type="checkbox"] {
 .client-brand .brand-period {
   color: #6c98b3;
 }
+.client-brandmark,
+.brand-button .brandmark {
+  display: block;
+  padding: 0;
+  background: transparent;
+}
+.client-brandmark img,
+.brand-button .brandmark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .client-nav {
   display: flex;
   gap: 27px;
@@ -1767,7 +1779,7 @@ input[type="checkbox"] {
   .client-brandmark {
     height: 29px;
     width: 29px;
-    padding-bottom: 6px;
+    padding-bottom: 0;
     gap: 2px;
   }
   .client-brandmark i {

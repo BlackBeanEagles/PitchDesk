@@ -313,7 +313,7 @@ function render() {
                             ? learnView()
                             : workspaceView();
   $("#app").innerHTML =
-    `<div class="app-backdrop ${clientPage ? "" : "workspace-backdrop"}" aria-hidden="true"><img src="/assets/financial-district.webp" alt="" fetchpriority="high"></div><a class="skip-link" href="#main-content">Skip to content</a><div class="layout ${clientPage ? "client-home" : "research-workspace"}"><aside class="sidebar"><button class="brand brand-button" data-tab="overview" aria-label="PitchDesk overview"><div class="brandmark"><span></span><span></span><span></span></div><div><strong>PitchDesk<span class="brand-period">.</span></strong><small>THE AI RESEARCH DESK</small></div></button><div><div class="eyebrow nav-label">Workspace</div><nav class="nav" aria-label="Main navigation">${Object.entries(
+    `<div class="app-backdrop ${clientPage ? "" : "workspace-backdrop"}" aria-hidden="true"><img src="/assets/financial-district.webp" alt="" fetchpriority="high"></div><a class="skip-link" href="#main-content">Skip to content</a><div class="layout ${clientPage ? "client-home" : "research-workspace"}"><aside class="sidebar"><button class="brand brand-button" data-tab="overview" aria-label="PitchDesk overview"><div class="brandmark"><img src="/assets/pitchdesk-mark.svg" alt="" aria-hidden="true"></div><div><strong>PitchDesk<span class="brand-period">.</span></strong><small>THE AI RESEARCH DESK</small></div></button><div><div class="eyebrow nav-label">Workspace</div><nav class="nav" aria-label="Main navigation">${Object.entries(
       titles,
     )
       .map(

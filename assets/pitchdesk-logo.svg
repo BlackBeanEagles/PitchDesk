@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 128" role="img" aria-labelledby="title desc">
+  <title id="title">PitchDesk</title>
+  <desc id="desc">Follow the evidence. Challenge the forecast.</desc>
+  <g transform="translate(16 18) scale(1.38)">
+    <rect width="64" height="64" rx="15" fill="#204c68"/>
+    <circle cx="28" cy="27" r="15" fill="none" stroke="#f7fbff" stroke-width="3.5"/>
+    <path d="m39 38 11 11" fill="none" stroke="#f7fbff" stroke-linecap="round" stroke-width="5"/>
+    <rect x="19" y="30" width="4.5" height="9" rx="1.5" fill="#9bd7d2"/>
+    <rect x="26" y="24" width="4.5" height="15" rx="1.5" fill="#9bd7d2"/>
+    <rect x="33" y="19" width="4.5" height="20" rx="1.5" fill="#9bd7d2"/>
+  </g>
+  <text x="128" y="71" fill="#18364e" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="650" letter-spacing="-2">PitchDesk<tspan fill="#6c98b3">.</tspan></text>
+  <text x="130" y="104" fill="#55768b" font-family="Segoe UI, Arial, sans-serif" font-size="18" letter-spacing=".2">Follow the evidence. Challenge the forecast.</text>
+</svg>

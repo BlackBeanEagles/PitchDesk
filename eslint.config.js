@@ -35,6 +35,7 @@ export default [
       globals: {
         APP_HTML: "readonly",
         HERO_WEBP: "readonly",
+        LOGO_SVG: "readonly",
         JS_ASSET_PATH: "readonly",
         CSS_ASSET_PATH: "readonly",
         APP_JS: "readonly",
