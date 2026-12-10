@@ -19,7 +19,7 @@ export function researchReview(dataset, result, portfolio, now = Date.now()) {
       detail:
         result.mode === "ollama"
           ? `${result.model}: three analyst calls and a judge. Citation checks do not prove every conclusion.`
-          : "Deterministic research perspectives. Run locally with Ollama for model analysis.",
+          : "Deterministic research perspectives. Local model analysis is available in the locally hosted workspace.",
     },
     {
       label: "Source traceability",

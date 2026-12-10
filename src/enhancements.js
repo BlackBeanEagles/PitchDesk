@@ -80,7 +80,7 @@ export const TOUR_STEPS = [
   },
   {
     title: "Hear all four perspectives",
-    text: "Switch between Fundamentals, Market, Skeptic and Judge. Local Ollama runs three analyst calls and a judge; the hosted demo is explicitly labelled rules.",
+    text: "Switch between Fundamentals, Market, Skeptic and Judge. Local model mode runs three analyst calls and a judge; the public demo is labelled rules-based.",
     tab: "court",
     cta: "Inspect the agent desk",
   },
